@@ -1,0 +1,60 @@
+{
+  "title": "Home",
+  "sections": [
+    {
+      "id": "desk",
+      "type": "buyer_dashboard",
+      "props": {
+        "text": "Order by SKU, reorder from your history or browse the catalog. Your account's prices apply everywhere.",
+        "quick_href": "/pages/quick-order",
+        "quotes": "show",
+        "notices": [],
+        "contact": "show"
+      }
+    },
+    {
+      "id": "quick-order",
+      "type": "quick_order",
+      "props": {
+        "text": "Know your SKUs? Enter them with quantities, or paste a list from a spreadsheet. Quantities round up to case sizes.",
+        "rows": "5",
+        "paste": "closed",
+        "layout": "panel"
+      }
+    },
+    {
+      "id": "popular",
+      "type": "product_table",
+      "props": {
+        "heading": "Popular with buyers",
+        "link_label": "View all products",
+        "link_href": "/products",
+        "products": {
+          "from": "all",
+          "sort": "best_selling",
+          "limit": 12
+        },
+        "filters": "hide",
+        "show_sort": "hide",
+        "show_stock": "show"
+      }
+    },
+    {
+      "id": "new-lines",
+      "type": "product_table",
+      "props": {
+        "heading": "New lines",
+        "link_label": "View all",
+        "link_href": "/products?sort=newest",
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 6
+        },
+        "filters": "hide",
+        "show_sort": "hide",
+        "show_stock": "show"
+      }
+    }
+  ]
+}

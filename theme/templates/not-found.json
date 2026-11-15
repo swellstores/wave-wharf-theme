@@ -1,0 +1,10 @@
+{
+  "title": "Page not found",
+  "sections": [
+    {
+      "id": "not-found",
+      "type": "not_found",
+      "props": {}
+    }
+  ]
+}

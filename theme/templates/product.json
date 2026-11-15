@@ -1,0 +1,57 @@
+{
+  "title": "Product",
+  "sections": [
+    {
+      "id": "product",
+      "type": "product_order",
+      "props": {
+        "product": "current"
+      }
+    },
+    {
+      "id": "variants",
+      "type": "variant_matrix",
+      "props": {
+        "product": "current",
+        "text": "Enter a quantity for each variant you need."
+      }
+    },
+    {
+      "id": "details",
+      "type": "product_specs",
+      "props": {
+        "product": "current",
+        "specs": "show",
+        "notes": []
+      }
+    },
+    {
+      "id": "also-ordered",
+      "type": "product_table",
+      "props": {
+        "heading": "Also ordered with",
+        "products": {
+          "from": "up_sells",
+          "limit": 6
+        },
+        "filters": "hide",
+        "show_sort": "hide",
+        "show_stock": "show"
+      }
+    },
+    {
+      "id": "related",
+      "type": "product_table",
+      "props": {
+        "heading": "More in this category",
+        "products": {
+          "from": "related",
+          "limit": 8
+        },
+        "filters": "hide",
+        "show_sort": "hide",
+        "show_stock": "hide"
+      }
+    }
+  ]
+}

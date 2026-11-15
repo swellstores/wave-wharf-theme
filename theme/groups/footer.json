@@ -1,0 +1,38 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": [
+    {
+      "id": "promises",
+      "type": "benefit_strip",
+      "props": {
+        "items": [
+          {
+            "icon": "box",
+            "title": "Order by SKU",
+            "text": "Quick order and reorders in seconds"
+          },
+          {
+            "icon": "shield",
+            "title": "Your account's prices",
+            "text": "Price breaks applied in the cart"
+          },
+          {
+            "icon": "chat",
+            "title": "Quotes on request",
+            "text": "Ask for volume pricing from your cart"
+          }
+        ],
+        "phone": "show"
+      }
+    },
+    {
+      "id": "footer",
+      "type": "footer",
+      "props": {
+        "menu": "footer_menu",
+        "newsletter": "hide"
+      }
+    }
+  ]
+}

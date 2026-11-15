@@ -1,0 +1,84 @@
+{
+  "label": "Wharf",
+  "fields": [
+    {
+      "type": "field_group",
+      "label": "Store access",
+      "description": "Who sees your catalog and prices on this storefront. This only changes what pages show: it doesn't lock your catalog data, and orders are checked by the Wholesale Desk app under its own settings.",
+      "fields": [
+        {
+          "id": "access", "label": "Who can see the store", "type": "select", "default": "everyone",
+          "options": [
+            { "value": "everyone", "label": "Everyone" },
+            { "value": "approved", "label": "Approved customers only" },
+            { "value": "prices", "label": "Everyone, prices for approved customers only" }
+          ],
+          "description": "With approved customers only, everyone else gets a page asking them to sign in or apply, except on the sign-in and application pages, your policies and the pages open to everyone below.",
+          "shopper_unless": "everyone",
+          "prices_hidden": { "when": ["approved", "prices"], "groups": "access_groups" }
+        },
+        {
+          "id": "access_groups", "label": "Approved customer groups", "type": "text", "default": "trade",
+          "description": "Customer group ids, separated by commas (for example: trade, distributor). Leave it empty to let in any signed-in customer."
+        },
+        {
+          "id": "apply_page", "label": "Application page", "type": "url", "default": "/pages/apply",
+          "description": "Where Apply for an account goes: the header, the sign-in page and wherever prices are hidden. While the store is for approved customers only, this page stays open to everyone."
+        },
+        {
+          "id": "open_pages", "label": "Pages open to everyone", "type": "text", "default": "/pages/contact, /pages/about",
+          "description": "Paths separated by commas"
+        }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Ordering",
+      "description": "How buyers order from the product tables (home, category, search, product and quick order pages) and on product pages.",
+      "fields": [
+        {
+          "id": "quick_order", "label": "Quick order by SKU", "type": "toggle", "default": true,
+          "description": "The Quick order button in the header, its shortcut on the home page and the quick order form. The form needs the Wholesale Desk app."
+        },
+        {
+          "id": "table_add", "label": "Adding from tables", "type": "select", "default": "row",
+          "options": [
+            { "value": "row", "label": "An Add button on each row" },
+            { "value": "table", "label": "Quantities first, one Add for the whole table" }
+          ],
+          "description": "With one Add, buyers fill in several quantities and add them together, and a product with two options, such as size and colour, gets an order grid."
+        },
+        {
+          "id": "price_breaks", "label": "Price breaks", "type": "toggle", "default": true,
+          "description": "From your quantity prices: the lowest break under each price in tables (From $8.40 at 24+) and the price-break table on product pages."
+        },
+        {
+          "id": "pack_attribute", "label": "Pack size attribute", "type": "text", "default": "Pack size",
+          "description": "The name of the product attribute that holds the pack or case size. Tables show the quantity rules (minimum, multiples) for products without it."
+        },
+        { "id": "table_photos", "label": "Photos in tables", "type": "toggle", "default": true }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Cart",
+      "fields": [
+        {
+          "id": "terms_note", "label": "Payment terms line", "type": "textarea", "default": "Approved accounts can choose payment terms at checkout.",
+          "description": "Under the Checkout button in the cart. Leave it empty for none."
+        },
+        {
+          "id": "minimum_note", "label": "Minimum order line", "type": "text", "default": "",
+          "description": "Under the Checkout button in the cart, for example: Minimum order $150 for trade accounts. Leave it empty for none."
+        }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Header",
+      "fields": [
+        { "id": "sticky_header", "label": "Keep the header in view while scrolling", "type": "toggle", "default": true }
+      ]
+    }
+  ]
+}

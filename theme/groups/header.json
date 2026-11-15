@@ -1,0 +1,22 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": [
+    {
+      "id": "announcement",
+      "type": "announcement",
+      "props": {}
+    },
+    {
+      "id": "header",
+      "type": "buyer_header",
+      "props": {
+        "menu": "main_menu",
+        "utility": "show",
+        "utility_text": "Wholesale ordering for approved business accounts",
+        "apply_link": "show",
+        "quick_order_href": "/pages/quick-order"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Sign in",
+  "sections": [
+    {
+      "id": "login",
+      "type": "access_gate",
+      "props": {
+        "auth": "current",
+        "apply_text": "Open a wholesale account to see your prices, order by SKU and reorder in a few clicks. We review every application, usually within one business day.",
+        "contact": "show",
+        "benefits": [
+          {
+            "text": "Prices for your account on the whole catalog"
+          },
+          {
+            "text": "Quick order by SKU, or paste a list"
+          },
+          {
+            "text": "Reorder from your order history"
+          },
+          {
+            "text": "Quotes for large and recurring orders"
+          }
+        ]
+      }
+    }
+  ]
+}

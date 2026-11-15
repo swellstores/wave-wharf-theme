@@ -1,0 +1,604 @@
+{
+  "format": 1,
+  "theme": "theme-b2b",
+  "note": "B2B setup the content importer can't express yet (content.json format v1). The pipeline engineer adds it, or Main does it by hand, on the demo store's TEST environment, in this order. No real people: every name and address is invented; emails use the reserved .example domain. Passwords are never stored here: Main sets the demo buyer's password when creating the account.",
+  "steps": [
+    "1. Store settings: add the customer groups below (Settings > Customers > Groups, or settings.accounts.groups).",
+    "2. Payments: add the manual payment method below, plus the store's test card gateway.",
+    "3. Products: import content.json, then set each product's and variant's SKU from content.json (product `sku`, `variant_skus`; proposed format fields) and the group prices below as native price rules (products.prices[] / variant prices[] with account_group), or install the app first and use its Group prices (one price list per group, discount_percent as below), which writes the same native rows.",
+    "4. Install the Wholesale Desk app (swell-apps/trade-app; needs Eric's OK) and save the app settings below.",
+    "5. Create the accounts below (no passwords in this file) and the app records (one application, one quote, one order on terms) so the account page and admin have something to show.",
+    "6. Create the storefront from the Wharf theme app; content pages apply and quick-order come from content.json with their templates; once Main's settings gate accepts it, the theme's settings.json carries app_gate {app: wholesale} (fails closed)."
+  ],
+  "customer_groups": [
+    {
+      "id": "trade",
+      "name": "Trade"
+    },
+    {
+      "id": "distributor",
+      "name": "Distributor"
+    }
+  ],
+  "payment_method": {
+    "type": "manual",
+    "id": "net_terms",
+    "name": "Pay on terms",
+    "description": "Approved accounts only. Your invoice is due within your account's terms (Net 30 unless agreed otherwise)."
+  },
+  "price_lists": [
+    {
+      "group": "trade",
+      "name": "Trade",
+      "discount_percent": 10,
+      "rounding": "none",
+      "overrides": [
+        {
+          "sku": "SR-ESP-HOUSE-1K",
+          "price": 19.9,
+          "quantity_min": 12
+        },
+        {
+          "sku": "SR-ESP-HOUSE-1K",
+          "price": 18.8,
+          "quantity_min": 36
+        },
+        {
+          "sku": "SR-OAT-12",
+          "price": 28.9,
+          "quantity_min": 10
+        },
+        {
+          "sku": "SR-CUP-COLD-16",
+          "price": 82.0,
+          "quantity_min": 10
+        }
+      ]
+    },
+    {
+      "group": "distributor",
+      "name": "Distributor",
+      "discount_percent": 18,
+      "rounding": "none",
+      "overrides": [
+        {
+          "sku": "SR-ESP-HOUSE-2K5",
+          "price": 44.0,
+          "quantity_min": 10
+        },
+        {
+          "sku": "SR-CUP-COLD-16",
+          "price": 76.0,
+          "quantity_min": 10
+        }
+      ]
+    }
+  ],
+  "group_prices": [
+    {
+      "product": "harbor-house-espresso-1kg",
+      "sku": "SR-ESP-HOUSE-1K",
+      "retail": 24.0,
+      "trade": 21.6,
+      "distributor": 19.68
+    },
+    {
+      "product": "harbor-house-espresso-2-5kg",
+      "sku": "SR-ESP-HOUSE-2K5",
+      "retail": 56.0,
+      "trade": 50.4,
+      "distributor": 45.92
+    },
+    {
+      "product": "pier-decaf-1kg",
+      "sku": "SR-DEC-1K",
+      "retail": 26.5,
+      "trade": 23.85,
+      "distributor": 21.73
+    },
+    {
+      "product": "lighthouse-filter-1kg",
+      "sku": "SR-FLT-1K",
+      "retail": 22.0,
+      "trade": 19.8,
+      "distributor": 18.04
+    },
+    {
+      "product": "ethiopia-guji-1kg",
+      "sku": "SR-ETH-GUJ-1K",
+      "retail": 31.0,
+      "trade": 27.9,
+      "distributor": 25.42
+    },
+    {
+      "product": "cold-brew-coarse-5lb",
+      "sku": "SR-CB-5LB",
+      "retail": 58.0,
+      "trade": 52.2,
+      "distributor": 47.56
+    },
+    {
+      "product": "english-breakfast-100",
+      "sku": "SR-TEA-EB-100",
+      "retail": 14.5,
+      "trade": 13.05,
+      "distributor": 11.89
+    },
+    {
+      "product": "spiced-chai-concentrate-6",
+      "sku": "SR-CHAI-6",
+      "retail": 45.0,
+      "trade": 40.5,
+      "distributor": 36.9
+    },
+    {
+      "product": "cafe-matcha-500g",
+      "sku": "SR-MAT-500",
+      "retail": 38.0,
+      "trade": 34.2,
+      "distributor": 31.16
+    },
+    {
+      "product": "oat-milk-barista-12",
+      "sku": "SR-OAT-12",
+      "retail": 34.0,
+      "trade": 30.6,
+      "distributor": 27.88
+    },
+    {
+      "product": "almond-milk-barista-12",
+      "sku": "SR-ALM-12",
+      "retail": 39.0,
+      "trade": 35.1,
+      "distributor": 31.98
+    },
+    {
+      "product": "coconut-barista-12",
+      "sku": "SR-COC-12",
+      "retail": 36.0,
+      "trade": 32.4,
+      "distributor": 29.52
+    },
+    {
+      "product": "vanilla-syrup-750ml",
+      "sku": "SR-SYR-VAN",
+      "retail": 8.5,
+      "trade": 7.65,
+      "distributor": 6.97
+    },
+    {
+      "product": "caramel-syrup-750ml",
+      "sku": "SR-SYR-CAR",
+      "retail": 8.5,
+      "trade": 7.65,
+      "distributor": 6.97
+    },
+    {
+      "product": "hazelnut-syrup-750ml",
+      "sku": "SR-SYR-HAZ",
+      "retail": 8.5,
+      "trade": 7.65,
+      "distributor": 6.97
+    },
+    {
+      "product": "dark-chocolate-sauce-2l",
+      "sku": "SR-SAU-CHOC",
+      "retail": 19.0,
+      "trade": 17.1,
+      "distributor": 15.58
+    },
+    {
+      "product": "double-wall-hot-cups",
+      "sku": "SR-CUP-DW",
+      "retail": 72.0,
+      "trade": 64.8,
+      "distributor": 59.04,
+      "variants": [
+        {
+          "options": [
+            "8 oz"
+          ],
+          "sku": "SR-CUP-DW-08",
+          "retail": 72.0,
+          "trade": 64.8,
+          "distributor": 59.04
+        },
+        {
+          "options": [
+            "12 oz"
+          ],
+          "sku": "SR-CUP-DW-12",
+          "retail": 80.0,
+          "trade": 72.0,
+          "distributor": 65.6
+        },
+        {
+          "options": [
+            "16 oz"
+          ],
+          "sku": "SR-CUP-DW-16",
+          "retail": 86.0,
+          "trade": 77.4,
+          "distributor": 70.52
+        }
+      ]
+    },
+    {
+      "product": "sip-lids-1000",
+      "sku": "SR-LID-90",
+      "retail": 42.0,
+      "trade": 37.8,
+      "distributor": 34.44
+    },
+    {
+      "product": "clear-cold-cups-16oz",
+      "sku": "SR-CUP-COLD-16",
+      "retail": 96.0,
+      "trade": 86.4,
+      "distributor": 78.72
+    },
+    {
+      "product": "kraft-sleeves-1000",
+      "sku": "SR-SLV-1K",
+      "retail": 28.0,
+      "trade": 25.2,
+      "distributor": 22.96
+    },
+    {
+      "product": "butter-croissants-48",
+      "sku": "SR-BAK-CRO-48",
+      "retail": 54.0,
+      "trade": 48.6,
+      "distributor": 44.28
+    },
+    {
+      "product": "almond-biscotti-100",
+      "sku": "SR-BAK-BIS-100",
+      "retail": 46.0,
+      "trade": 41.4,
+      "distributor": 37.72
+    },
+    {
+      "product": "gluten-free-brownie-bites-60",
+      "sku": "SR-BAK-BRW-60",
+      "retail": 41.0,
+      "trade": 36.9,
+      "distributor": 33.62
+    },
+    {
+      "product": "barista-apron",
+      "sku": "SR-APR",
+      "retail": 32.0,
+      "trade": 28.8,
+      "distributor": 26.24,
+      "variants": [
+        {
+          "options": [
+            "S",
+            "Navy"
+          ],
+          "sku": "SR-APR-S-NV",
+          "retail": 32.0,
+          "trade": 28.8,
+          "distributor": 26.24
+        },
+        {
+          "options": [
+            "S",
+            "Sand"
+          ],
+          "sku": "SR-APR-S-SD",
+          "retail": 32.0,
+          "trade": 28.8,
+          "distributor": 26.24
+        },
+        {
+          "options": [
+            "S",
+            "Charcoal"
+          ],
+          "sku": "SR-APR-S-CH",
+          "retail": 32.0,
+          "trade": 28.8,
+          "distributor": 26.24
+        },
+        {
+          "options": [
+            "M",
+            "Navy"
+          ],
+          "sku": "SR-APR-M-NV",
+          "retail": 32.0,
+          "trade": 28.8,
+          "distributor": 26.24
+        },
+        {
+          "options": [
+            "M",
+            "Sand"
+          ],
+          "sku": "SR-APR-M-SD",
+          "retail": 32.0,
+          "trade": 28.8,
+          "distributor": 26.24
+        },
+        {
+          "options": [
+            "M",
+            "Charcoal"
+          ],
+          "sku": "SR-APR-M-CH",
+          "retail": 32.0,
+          "trade": 28.8,
+          "distributor": 26.24
+        },
+        {
+          "options": [
+            "L",
+            "Navy"
+          ],
+          "sku": "SR-APR-L-NV",
+          "retail": 34.0,
+          "trade": 30.6,
+          "distributor": 27.88
+        },
+        {
+          "options": [
+            "L",
+            "Sand"
+          ],
+          "sku": "SR-APR-L-SD",
+          "retail": 34.0,
+          "trade": 30.6,
+          "distributor": 27.88
+        },
+        {
+          "options": [
+            "L",
+            "Charcoal"
+          ],
+          "sku": "SR-APR-L-CH",
+          "retail": 34.0,
+          "trade": 30.6,
+          "distributor": 27.88
+        }
+      ]
+    },
+    {
+      "product": "steaming-pitcher",
+      "sku": "SR-PIT",
+      "retail": 18.0,
+      "trade": 16.2,
+      "distributor": 14.76,
+      "variants": [
+        {
+          "options": [
+            "12 oz",
+            "Stainless"
+          ],
+          "sku": "SR-PIT-12-SS",
+          "retail": 18.0,
+          "trade": 16.2,
+          "distributor": 14.76
+        },
+        {
+          "options": [
+            "12 oz",
+            "Matte black"
+          ],
+          "sku": "SR-PIT-12-BK",
+          "retail": 21.0,
+          "trade": 18.9,
+          "distributor": 17.22
+        },
+        {
+          "options": [
+            "20 oz",
+            "Stainless"
+          ],
+          "sku": "SR-PIT-20-SS",
+          "retail": 22.0,
+          "trade": 19.8,
+          "distributor": 18.04
+        },
+        {
+          "options": [
+            "20 oz",
+            "Matte black"
+          ],
+          "sku": "SR-PIT-20-BK",
+          "retail": 25.0,
+          "trade": 22.5,
+          "distributor": 20.5
+        },
+        {
+          "options": [
+            "32 oz",
+            "Stainless"
+          ],
+          "sku": "SR-PIT-32-SS",
+          "retail": 27.0,
+          "trade": 24.3,
+          "distributor": 22.14
+        },
+        {
+          "options": [
+            "32 oz",
+            "Matte black"
+          ],
+          "sku": "SR-PIT-32-BK",
+          "retail": 30.0,
+          "trade": 27.0,
+          "distributor": 24.6
+        }
+      ]
+    },
+    {
+      "product": "precision-tamper-58",
+      "sku": "SR-TMP-58",
+      "retail": 42.0,
+      "trade": 37.8,
+      "distributor": 34.44
+    },
+    {
+      "product": "knock-box",
+      "sku": "SR-KNK-1",
+      "retail": 36.0,
+      "trade": 32.4,
+      "distributor": 29.52
+    },
+    {
+      "product": "machine-cleaning-tablets-100",
+      "sku": "SR-CLN-TAB-100",
+      "retail": 24.0,
+      "trade": 21.6,
+      "distributor": 19.68
+    },
+    {
+      "product": "milk-system-cleaner-6",
+      "sku": "SR-CLN-MLK-6",
+      "retail": 48.0,
+      "trade": 43.2,
+      "distributor": 39.36
+    }
+  ],
+  "app_settings": {
+    "access": {
+      "gate_mode": "prices",
+      "allowed_groups": "trade, distributor",
+      "approval_group": "trade",
+      "auto_approve": "off",
+      "auto_approve_domains": ""
+    },
+    "terms": {
+      "terms_method": "net_terms",
+      "default_net_days": 30,
+      "default_credit_limit": 2500,
+      "due_soon_days": 5,
+      "minimums": [
+        {
+          "group": "trade",
+          "amount": 150
+        }
+      ]
+    },
+    "quotes": {
+      "quotes_enabled": true,
+      "valid_days": 30,
+      "max_lines": 100
+    },
+    "why_prices_mode": "The theme store's demo should be browsable: in prices mode every page is public and prices and add to cart wait for sign-in. A visitor signs in as the demo buyer to see trade prices, quick order, quotes and terms. Switch to site mode to show the private storefront."
+  },
+  "accounts": [
+    {
+      "role": "demo buyer (read-mostly login for the theme store's 'Sign in as a demo buyer')",
+      "email": "demo.buyer@saltrowsupply.example",
+      "first_name": "Demo",
+      "last_name": "Buyer",
+      "type": "business",
+      "name": "Harbor Street Café",
+      "group": "trade",
+      "app": {
+        "company": "Harbor Street Café",
+        "net_days": 30,
+        "credit_limit": 2500,
+        "terms_hold": false
+      },
+      "address": {
+        "address1": "214 Harbor Street",
+        "city": "Portland",
+        "state": "OR",
+        "zip": "97205",
+        "country": "US"
+      }
+    },
+    {
+      "role": "distributor",
+      "email": "buyer@northline-provisions.example",
+      "first_name": "Rowan",
+      "last_name": "Pike",
+      "type": "business",
+      "name": "Northline Provisions",
+      "group": "distributor",
+      "app": {
+        "company": "Northline Provisions",
+        "net_days": 45,
+        "credit_limit": 10000,
+        "terms_hold": false
+      },
+      "address": {
+        "address1": "88 Spar Lane",
+        "city": "Tacoma",
+        "state": "WA",
+        "zip": "98402",
+        "country": "US"
+      }
+    },
+    {
+      "role": "signed-in shopper without a group (the gate sends it to the application page)",
+      "email": "owner@oceanave-deli.example",
+      "first_name": "Tess",
+      "last_name": "Marlow",
+      "type": "individual",
+      "group": null
+    }
+  ],
+  "app_records": {
+    "applications": [
+      {
+        "status": "new",
+        "company": "Juniper Lane Bakery",
+        "first_name": "Jo",
+        "last_name": "Ellery",
+        "email": "jo@juniperlane-bakery.example",
+        "business_type": "Bakery café",
+        "city": "Salem",
+        "country": "United States",
+        "message": "Two locations, about 30 kg of coffee a month."
+      }
+    ],
+    "quotes": [
+      {
+        "account": "demo.buyer@saltrowsupply.example",
+        "status": "quoted",
+        "po_number": "HSC-2211",
+        "notes": "Monthly order for both sites",
+        "reply": "Volume price applied for 24+ bags.",
+        "valid_days": 30,
+        "items": [
+          {
+            "sku": "SR-ESP-HOUSE-1K",
+            "quantity": 24,
+            "price_quoted": 19.4
+          },
+          {
+            "sku": "SR-CUP-DW-12",
+            "quantity": 4,
+            "price_quoted": 70.0
+          }
+        ]
+      }
+    ],
+    "orders_on_terms": [
+      {
+        "account": "demo.buyer@saltrowsupply.example",
+        "billing_method": "net_terms",
+        "net_days": 30,
+        "days_ago": 12,
+        "po_number": "HSC-2190",
+        "items": [
+          {
+            "sku": "SR-OAT-12",
+            "quantity": 10
+          },
+          {
+            "sku": "SR-SYR-VAN",
+            "quantity": 12
+          }
+        ],
+        "note": "Placed through the storefront checkout with Pay on terms, so the app's order guard stamps terms and the due date; leave it unpaid so the account page shows an open invoice."
+      }
+    ]
+  },
+  "menus_note": "content.json's main menu already ends with 'Quick order' (page quick-order) and the footer has Quick order and Apply for an account."
+}

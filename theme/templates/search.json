@@ -1,0 +1,33 @@
+{
+  "title": "Search",
+  "sections": [
+    {
+      "id": "results",
+      "type": "product_table",
+      "props": {
+        "products": {
+          "from": "search",
+          "limit": 48
+        },
+        "filters": "hide",
+        "show_sort": "show",
+        "show_stock": "show"
+      }
+    },
+    {
+      "id": "popular-now",
+      "type": "product_table",
+      "props": {
+        "heading": "Popular with buyers",
+        "products": {
+          "from": "all",
+          "sort": "best_selling",
+          "limit": 6
+        },
+        "filters": "hide",
+        "show_sort": "hide",
+        "show_stock": "hide"
+      }
+    }
+  ]
+}

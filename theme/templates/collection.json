@@ -1,0 +1,20 @@
+{
+  "title": "Category",
+  "sections": [
+    {
+      "id": "products",
+      "type": "product_table",
+      "props": {
+        "collection": "current",
+        "products": {
+          "from": "collection",
+          "collection": "current",
+          "limit": 48
+        },
+        "filters": "beside",
+        "show_sort": "show",
+        "show_stock": "show"
+      }
+    }
+  ]
+}

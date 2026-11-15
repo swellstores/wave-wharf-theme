@@ -1,0 +1,28 @@
+{
+  "title": "Account",
+  "sections": [
+    {
+      "id": "account",
+      "type": "account_view",
+      "props": {
+        "account": "current"
+      }
+    },
+    {
+      "id": "terms",
+      "type": "payment_terms",
+      "props": {
+        "account": "current",
+        "terms": {}
+      }
+    },
+    {
+      "id": "quotes",
+      "type": "quote_list",
+      "props": {
+        "account": "current",
+        "quotes": {}
+      }
+    }
+  ]
+}

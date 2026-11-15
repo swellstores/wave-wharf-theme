@@ -1,0 +1,32 @@
+{
+  "title": "Quick order",
+  "sections": [
+    {
+      "id": "quick-order",
+      "type": "quick_order",
+      "props": {
+        "text": "Enter SKUs and quantities, or paste a list from a spreadsheet or an order email. Quantities round up to case sizes.",
+        "rows": "10",
+        "paste": "open",
+        "layout": "page"
+      }
+    },
+    {
+      "id": "popular",
+      "type": "product_table",
+      "props": {
+        "heading": "Popular with buyers",
+        "link_label": "View all products",
+        "link_href": "/products",
+        "products": {
+          "from": "all",
+          "sort": "best_selling",
+          "limit": 12
+        },
+        "filters": "hide",
+        "show_sort": "hide",
+        "show_stock": "show"
+      }
+    }
+  ]
+}
