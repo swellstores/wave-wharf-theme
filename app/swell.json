@@ -4,7 +4,6 @@
   "type": "theme",
   "version": "0.1.0",
   "description": "A dense, calm theme for wholesalers, distributors and trade sales",
-  "full_description": "A dense, calm theme for wholesalers, distributors and brands with a trade side: a private storefront for approved buyers, catalog tables with case packs and price breaks, size and color order grids, quick order by SKU, quotes, PO numbers and payment terms.",
   "theme": {
     "storefront": {
       "app": "wave"
