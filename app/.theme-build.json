@@ -1,6 +1,6 @@
 {
   "note": "Written by wave/dev/build-theme.mjs. Do not edit files here: edit the core or the theme folder, then build.",
-  "core": "../../theme-core",
+  "core": "../../wave/theme-core",
   "theme": "../../theme-b2b",
   "files": {
     ".gitignore": "733961d725dbb9949a0c56081b74be6b056cdca54a228e40141b6d051dd63ecb",
@@ -51,9 +51,9 @@
     "theme/sections/post_list.tsx": "9020aca6fe8dcc63203f07f65dad38c9f65546fe41053688c0fb3a0a92d9554e",
     "theme/sections/product_details.tsx": "c5ffb21c1fab78e32f6cf8b933dd9a7b4699a7c54b7b0280035b29b499a576d1",
     "theme/sections/product_grid.tsx": "944c64f885ada7633ba441780853a60462d2a477ff687109331e87cffd657d89",
-    "theme/sections/product_order.tsx": "2a71b52b5c7a3dee177b358d337dc5d37f06c0731e8bb1ba56ef38287d04796a",
+    "theme/sections/product_order.tsx": "fef9f2c06f70e5fa4ab72af92e9ed1661f47a7520f3147ce98825ce0b558b7da",
     "theme/sections/product_specs.tsx": "03199208232a4ea3fd9ececbaa5013b65c48ea7cd41a8a5de7d62c2089d6645a",
-    "theme/sections/product_table.tsx": "ff68517bf8bb6ae7595eb7a1ff0521b2af1eb458de71adbad29d78ce09878c75",
+    "theme/sections/product_table.tsx": "03559becbdeeb7e19ef707cbf8ecfd57ad111d8114c8e7aed3bc3c92262a3ac7",
     "theme/sections/quick_order.tsx": "180a4edcc5187783859be5c3eb648d1e97ae4dffdcf472598a15841e96fdf467",
     "theme/sections/search_results.tsx": "b53c7decb404536571f528966765c7e123510863cd75f04c53fc8356021b277d",
     "theme/sections/variant_matrix.tsx": "ef4f0202a804e6b37e68c440408cc62e503094272ecc50453a397ab7925019ff",

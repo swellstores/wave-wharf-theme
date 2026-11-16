@@ -63,7 +63,7 @@ export const styles = `
 
 type Props = { t: Translate; site?: SiteInfo; product?: ProductData | null; blocks?: ReactElement[] };
 
-type Tier = { min: number; max: number | null; price: { amount: number; formatted: string } };
+type Tier = ProductData['tiers'][number];
 const skuOf = (x: unknown): string => {
   const v = x && typeof x === 'object' ? (x as { sku?: unknown }).sku : undefined;
   return typeof v === 'string' ? v.trim().slice(0, 100) : '';

@@ -116,7 +116,7 @@ type Props = {
   filters?: string; show_sort?: string; show_stock?: string; empty_text?: string;
 };
 
-type Tier = { min: number; max: number | null; price: { amount: number; formatted: string } };
+type Tier = ProductData['tiers'][number];
 const tiersOf = (p: ProductData): Tier[] => (Array.isArray(p.tiers) ? p.tiers : [])
   .filter((x): x is Tier => !!x && Number.isInteger(x.min) && !!x.price && typeof x.price.formatted === 'string')
   .sort((a, b) => a.min - b.min);
