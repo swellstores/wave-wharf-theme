@@ -4,8 +4,7 @@
   "type": "theme",
   "version": "0.1.0",
   "description": "A dense, calm theme for wholesalers, distributors and trade sales",
-  "price": 279,
-  "orig_price": 420,
+  "price": 420,
   "price_interval": "once",
   "theme": {
     "storefront": {
