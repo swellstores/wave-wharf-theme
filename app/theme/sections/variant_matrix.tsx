@@ -1,12 +1,12 @@
 import { Container, Heading, Price } from 'ui-kit';
 import type { ProductData, SiteInfo, Translate, VariantData } from 'ui-kit';
 
-// Ordering many variants at once (sizes, colours, flavours): every active variant of the product in one table with its
+// Ordering many variants at once (sizes, colors, flavors): every active variant of the product in one table with its
 // options, SKU, stock and price, and a quantity box that starts at the product's minimum and steps by its multiple.
 // Each row adds itself (a plain form posting product_id, variant_id and quantity to /cart/add; the platform script
 // adds without a page load), unless the theme's setting table_add asks for one Add for the whole table: then one Add
 // posts every row with a quantity (the core's multi-item add, items[n][product_id|variant_id|quantity]), as a size by
-// colour grid when the product has two options.
+// color grid when the product has two options.
 // Nothing for a product with fewer than 2 variants, one that needs a choice the table can't make (a required option
 // that isn't a variant's, such as a text field), one sold only by subscription, or while prices are hidden.
 export const schema = {
@@ -96,7 +96,7 @@ export default function VariantMatrix({ t, site, product, heading, text }: Props
       </form>
     )
   );
-  // a size by colour grid: two options, all at once, small enough to read
+  // a size by color grid: two options, all at once, small enough to read
   const [rowsAxis, colsAxis] = axes;
   const grid = all && axes.length === 2 && (rowsAxis.choices?.length ?? 0) <= MAX_GRID && (colsAxis.choices?.length ?? 0) <= MAX_GRID;
   const at = (r: string, c: string) => variants.find((v) => v.option_ids.includes(r) && v.option_ids.includes(c)) ?? null;

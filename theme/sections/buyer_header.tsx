@@ -22,9 +22,9 @@ export const schema = {
     { id: 'apply_href', type: 'url', label: 'Application page (now a theme setting)', retired: true },
     { id: 'quick_order', type: 'select', label: 'Quick order button (now a theme setting)', options: ['show', 'hide'], retired: true },
     { id: 'quick_order_href', type: 'url', label: 'Quick order page', default: '/pages/quick-order' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

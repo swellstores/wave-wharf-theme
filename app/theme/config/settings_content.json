@@ -46,7 +46,7 @@
             { "value": "row", "label": "An Add button on each row" },
             { "value": "table", "label": "Quantities first, one Add for the whole table" }
           ],
-          "description": "With one Add, buyers fill in several quantities and add them together, and a product with two options, such as size and colour, gets an order grid."
+          "description": "With one Add, buyers fill in several quantities and add them together, and a product with two options, such as size and color, gets an order grid."
         },
         {
           "id": "price_breaks", "label": "Price breaks", "type": "toggle", "default": true,

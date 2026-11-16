@@ -10,7 +10,7 @@ import type { CollectionData, ProductData, ProductList, SiteInfo, Translate } fr
 //   Add: a plain form posting to /cart/add (the platform script adds without a page load and opens the cart), its box
 //   starting at the product's least quantity and stepping by its multiple, as Swell rounds them anyway. A product with
 //   a choice to make (variants, a required option) or sold only by subscription gets "Choose options", a link to its
-//   page (its size and colour grid). With one Add for the whole table, one submit adds every row with a quantity (the
+//   page (its size and color grid). With one Add for the whole table, one submit adds every row with a quantity (the
 //   core's multi-item add, items[n][product_id|quantity]).
 //   The photos, the pack attribute, the lowest price break and how rows add are the theme's settings, the same in every
 //   table (site.theme_settings: table_photos, pack_attribute, price_breaks, table_add); the sidebar sticks under the
