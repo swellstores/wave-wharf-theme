@@ -105,7 +105,7 @@ export default function ProductOrder({ t, site, product, blocks }: Props) {
         <div className="po-grid">
           <div className="po-gallery">
             <div className="po-main">
-              {main ? <Image image={main} sizes="(max-width: 900px) 100vw, 50vw" priority variantImage /> : <Icon name="box" size={64} />}
+              {main ? <Image image={main} sizes="(max-width: 900px) calc(100vw - 50px), (max-width: 1200px) calc(53.7vw - 52px), 594px" priority variantImage /> : <Icon name="box" size={64} />}
             </div>
             {photos.length > 1 ? (
               <ul className="po-thumbs">
