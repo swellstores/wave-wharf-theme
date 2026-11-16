@@ -13,12 +13,12 @@ export const schema = {
   icon: 'user',
   fields: [
     { id: 'heading', type: 'text', label: 'Heading (blank: the store text\'s)' },
-    { id: 'text', type: 'textarea', label: 'Text under the heading', default: 'Tell us about your business. We review every application and reply by email, usually within one business day.' },
+    { id: 'text', type: 'textarea', label: 'Text under the heading', default: 'Tell us about your business. We review every application and reply by email.' },
     {
       id: 'steps', type: 'list', label: 'What happens next', max: 5,
       item: [{ id: 'title', type: 'text', label: 'Step' }, { id: 'text', type: 'text', label: 'Line' }],
       default: [
-        { title: 'We review your application', text: 'Usually within one business day.' },
+        { title: 'We review your application', text: 'We check the details you send us.' },
         { title: 'You get an email', text: 'With your account details and how to sign in.' },
         { title: 'Order at your prices', text: 'Quick order, reorders, quotes and more.' },
       ],

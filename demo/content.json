@@ -2096,6 +2096,40 @@
           ]
         }
       }
+    },
+    {
+      "templates": [
+        "account-login"
+      ],
+      "sections": {
+        "login": {
+          "apply_text": "Open a wholesale account to see your prices, order by SKU and reorder in a few clicks. We review every application, usually within one business day."
+        }
+      }
+    },
+    {
+      "templates": [
+        "page.apply"
+      ],
+      "sections": {
+        "application": {
+          "text": "Tell us about your business. We review every application and reply by email, usually within one business day.",
+          "steps": [
+            {
+              "title": "We review your application",
+              "text": "Usually within one business day."
+            },
+            {
+              "title": "You get an email",
+              "text": "With your account details and how to sign in."
+            },
+            {
+              "title": "Order at your prices",
+              "text": "Quick order, reorders, quotes and more."
+            }
+          ]
+        }
+      }
     }
   ],
   "theme_settings": {

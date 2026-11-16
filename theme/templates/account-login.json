@@ -6,7 +6,7 @@
       "type": "access_gate",
       "props": {
         "auth": "current",
-        "apply_text": "Open a wholesale account to see your prices, order by SKU and reorder in a few clicks. We review every application, usually within one business day.",
+        "apply_text": "Open a wholesale account to see your prices, order by SKU and reorder in a few clicks.",
         "contact": "show",
         "benefits": [
           {

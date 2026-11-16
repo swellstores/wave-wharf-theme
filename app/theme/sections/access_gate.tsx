@@ -13,7 +13,7 @@ export const schema = {
   fields: [
     { id: 'auth', type: 'auth', label: 'Sign-in form', default: 'current' },
     { id: 'apply_heading', type: 'text', label: 'Application heading (blank: the store text\'s)' },
-    { id: 'apply_text', type: 'textarea', label: 'Application text', default: 'Open a wholesale account to see your prices, order by SKU and reorder in a few clicks. We review every application, usually within one business day.' },
+    { id: 'apply_text', type: 'textarea', label: 'Application text', default: 'Open a wholesale account to see your prices, order by SKU and reorder in a few clicks.' },
     {
       id: 'benefits', type: 'list', label: 'What an account gives', max: 6,
       item: [{ id: 'text', type: 'text', label: 'Line' }],
