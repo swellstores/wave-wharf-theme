@@ -1,10 +1,12 @@
 {
   "note": "Written by wave/dev/build-theme.mjs. Do not edit files here: edit the core or the theme folder, then build.",
-  "core": "../../theme-core",
+  "core": "../../wave/theme-core",
   "theme": "../../theme-b2b",
   "files": {
     ".gitignore": "733961d725dbb9949a0c56081b74be6b056cdca54a228e40141b6d051dd63ecb",
     "DESCRIPTION.md": "8e2ef0a0d77f42685024c82fba4ab6789d7f47866200f4ff72aa71c714b5345d",
+    "assets/preview-mobile.png": "f4ad0819027f6c3d405c693f3669bcbc4c9d8d371c912ffa4fd2ce24431392e8",
+    "assets/preview.png": "bb53dccbfe93918d349d89d2b092b803899a2a573d870f399a8be86897fa3fa0",
     "swell.json": "e190004f3305abea72a7c251b957bc38f7db0e29a654988593f492688c6b84b7",
     "theme/blocks/collection_card.tsx": "2ca11a8f3a591fc835abc5ade4396b13cc8202908d0b8bff1d862df40d643f5f",
     "theme/blocks/hotspot.tsx": "b6384925cc674f15cc1fb1e4c30edb10e668bcbdc4c84a7633f6fd219f21ba94",
