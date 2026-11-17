@@ -18,7 +18,7 @@
       "features": ["trade_gate", "quick_order", "group_pricing", "volume_pricing", "filters", "quick_add", "subscriptions"],
       "catalog_sizes": ["some", "lots"],
       "best_for": "Wholesalers and distributors selling to approved business buyers",
-      "demo_url": "https://saltrow-demo--utqzks2e.swell.store/__demo"
+      "demo_url": "https://saltrow-demo--utqzks2e--preview.swell.store/__demo"
     },
     "apps": [
       {
