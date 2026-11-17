@@ -2,7 +2,7 @@
   "id": "wharf",
   "name": "Wharf",
   "type": "theme",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "A dense, calm theme for wholesalers, distributors and trade sales",
   "support_email": "support@swell.is",
   "documentation_url": "https://developers.swell.is/app-guides/wave",
@@ -18,7 +18,7 @@
       "features": ["trade_gate", "quick_order", "group_pricing", "volume_pricing", "filters", "quick_add", "subscriptions"],
       "catalog_sizes": ["some", "lots"],
       "best_for": "Wholesalers and distributors selling to approved business buyers",
-      "demo_url": "https://saltrow-demo--utqzks2e.swell.store/__demo"
+      "demo_url": "https://saltrow-demo--utqzks2e--preview.swell.store/__demo"
     },
     "apps": [
       {
