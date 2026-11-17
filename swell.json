@@ -4,6 +4,8 @@
   "type": "theme",
   "version": "0.1.0",
   "description": "A dense, calm theme for wholesalers, distributors and trade sales",
+  "preview_src": "assets/preview.png",
+  "preview_mobile_src": "assets/preview-mobile.png",
   "theme": {
     "storefront": {
       "app": "wave"
