@@ -1,32 +1,49 @@
 {
-  "id": "wharf",
-  "name": "Wharf",
-  "type": "theme",
-  "version": "1.0.3",
-  "description": "A dense, calm theme for wholesalers, distributors and trade sales",
-  "support_email": "support@swell.is",
-  "documentation_url": "https://developers.swell.is/app-guides/wave",
-  "preview_src": "assets/preview.png",
-  "preview_mobile_src": "assets/preview-mobile.png",
-  "theme": {
-    "storefront": {
-      "app": "wave"
-    },
-    "listing": {
-      "industries": ["b2b", "food_drink"],
-      "styles": ["utilitarian", "minimal"],
-      "features": ["trade_gate", "quick_order", "group_pricing", "volume_pricing", "filters", "quick_add", "subscriptions"],
-      "catalog_sizes": ["some", "lots"],
-      "best_for": "Wholesalers and distributors selling to approved business buyers",
-      "demo_url": "https://saltrow-demo--utqzks2e--preview.swell.store/__demo"
-    },
-    "apps": [
-      {
-        "id": "wholesale",
-        "required": true,
-        "min_version": "1.0.0",
-        "why": "Account applications and approval, the private storefront, quick order by SKU, quotes and payment terms"
-      }
-    ]
-  }
+	"id": "wharf",
+	"name": "Wharf",
+	"type": "theme",
+	"version": "1.0.4",
+	"description": "A dense, calm theme for wholesalers, distributors and trade sales",
+	"support_email": "support@swell.is",
+	"documentation_url": "https://developers.swell.is/app-guides/wave",
+	"preview_src": "assets/preview.png",
+	"preview_mobile_src": "assets/preview-mobile.png",
+	"theme": {
+		"storefront": {
+			"app": "wave"
+		},
+		"listing": {
+			"industries": [
+				"b2b",
+				"food_drink"
+			],
+			"styles": [
+				"utilitarian",
+				"minimal"
+			],
+			"features": [
+				"trade_gate",
+				"quick_order",
+				"group_pricing",
+				"volume_pricing",
+				"filters",
+				"quick_add",
+				"subscriptions"
+			],
+			"catalog_sizes": [
+				"some",
+				"lots"
+			],
+			"best_for": "Wholesalers and distributors selling to approved business buyers",
+			"demo_url": "https://saltrow-demo--utqzks2e--preview.swell.store/__demo"
+		},
+		"apps": [
+			{
+				"id": "wholesale",
+				"required": true,
+				"min_version": "1.0.0",
+				"why": "Account applications and approval, the private storefront, quick order by SKU, quotes and payment terms"
+			}
+		]
+	}
 }
