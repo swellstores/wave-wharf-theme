@@ -17,3 +17,5 @@ Wharf is a theme for wholesalers, distributors and brands with a trade side, who
 **Fast and accessible.** Wharf sends no JavaScript of its own; every Add, filter and form is a plain form. On phones, tables fold into readable rows. The default colors meet WCAG AA contrast, and every quantity box is named with its product for screen readers.
 
 **Good to know.** Wharf requires the Wholesale Desk app, which runs applications, quick order, quotes, payment terms and the checkout checks; without it those parts stay hidden. Group prices, price breaks, case packs and standing orders are Swell's own. Private modes change what your pages show; they don't lock your catalog data in Swell. Wharf starts open to everyone. Each login is one account: no company accounts with several buyers, order approvals, shopping lists, invoice portal or CSV file upload. Quotes and payment terms don't show on the buyer's account page yet.
+
+**Free and open source.** Wharf costs nothing to install, customize or publish, and [its source is on GitHub](https://github.com/swellstores/wave-wharf-theme) under the MIT license.
