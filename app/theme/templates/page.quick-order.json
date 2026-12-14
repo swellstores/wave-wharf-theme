@@ -3,12 +3,11 @@
   "sections": [
     {
       "id": "quick-order",
-      "type": "quick_order",
+      "type": "app_block",
       "props": {
-        "text": "Enter SKUs and quantities, or paste a list from a spreadsheet or an order email. Quantities round up to case sizes.",
-        "rows": "10",
-        "paste": "open",
-        "layout": "page"
+        "app": "wholesale_desk",
+        "block": "quick_order",
+        "settings": {}
       }
     },
     {

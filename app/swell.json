@@ -23,10 +23,10 @@
     },
     "apps": [
       {
-        "id": "wholesale",
+        "id": "wholesale_desk",
         "required": true,
-        "min_version": "1.0.0",
-        "why": "Account applications and approval, the private storefront, quick order by SKU, quotes and payment terms"
+        "min_version": "2.0.0",
+        "why": "Applications, quick order by SKU, the bulk order grid, saved lists, quotes, PO numbers and payment terms"
       }
     ]
   }

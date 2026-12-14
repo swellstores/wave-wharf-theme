@@ -15,18 +15,26 @@
     },
     {
       "id": "cart-summary",
-      "type": "order_summary",
+      "type": "cart_summary",
       "props": {
         "cart": "current",
         "cross_sells": {
           "from": "cart_cross_sells",
           "limit": 4
         },
-        "po": "show",
-        "note": "show",
-        "coupon": "show",
-        "quote": "show"
-      }
+        "show_note": "show"
+      },
+      "blocks": [
+        {
+          "id": "po_and_quote",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "po_and_quote",
+            "settings": {}
+          }
+        }
+      ]
     }
   ]
 }

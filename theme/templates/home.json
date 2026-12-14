@@ -2,24 +2,21 @@
   "title": "Home",
   "sections": [
     {
-      "id": "desk",
-      "type": "buyer_dashboard",
+      "id": "wholesale-info",
+      "type": "app_block",
       "props": {
-        "text": "Order by SKU, reorder from your history or browse the catalog. Your account's prices apply everywhere.",
-        "quick_href": "/pages/quick-order",
-        "quotes": "show",
-        "notices": [],
-        "contact": "show"
+        "app": "wholesale_desk",
+        "block": "wholesale_info",
+        "settings": {}
       }
     },
     {
       "id": "quick-order",
-      "type": "quick_order",
+      "type": "app_block",
       "props": {
-        "text": "Know your SKUs? Enter them with quantities, or paste a list from a spreadsheet. Quantities round up to case sizes.",
-        "rows": "5",
-        "paste": "closed",
-        "layout": "panel"
+        "app": "wholesale_desk",
+        "block": "quick_order",
+        "settings": {}
       }
     },
     {

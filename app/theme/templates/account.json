@@ -6,7 +6,54 @@
       "type": "account_view",
       "props": {
         "account": "current"
-      }
+      },
+      "blocks": [
+        {
+          "id": "quick_order",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "quick_order",
+            "settings": {}
+          }
+        },
+        {
+          "id": "saved_lists",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "saved_lists",
+            "settings": {}
+          }
+        },
+        {
+          "id": "wholesale_quotes",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "wholesale_quotes",
+            "settings": {}
+          }
+        },
+        {
+          "id": "payment_terms",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "payment_terms",
+            "settings": {}
+          }
+        },
+        {
+          "id": "your_company",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "your_company",
+            "settings": {}
+          }
+        }
+      ]
     }
   ]
 }

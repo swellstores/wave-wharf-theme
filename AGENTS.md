@@ -1,6 +1,6 @@
 # Working on Wharf
 
-Wharf is a dense, calm Wave theme for wholesalers, distributors and trade sales. It requires the Wholesale Desk app (`wholesale`).
+Wharf is a dense, calm Wave theme for wholesalers, distributors and trade sales. It requires the Wholesale Desk app (`wholesale_desk` 2.0 or later) and places its storefront blocks in its templates; it has no wholesale sections of its own.
 
 ## Building
 

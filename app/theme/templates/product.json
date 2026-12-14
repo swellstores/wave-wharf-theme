@@ -3,17 +3,69 @@
   "sections": [
     {
       "id": "product",
-      "type": "product_order",
-      "props": {
-        "product": "current"
-      }
-    },
-    {
-      "id": "variants",
-      "type": "variant_matrix",
+      "type": "product_details",
       "props": {
         "product": "current",
-        "text": "Enter a quantity for each variant you need."
+        "aspect": "square",
+        "fit": "contain"
+      },
+      "blocks": [
+        {
+          "id": "product_breadcrumbs",
+          "type": "product_breadcrumbs",
+          "props": {}
+        },
+        {
+          "id": "product_title",
+          "type": "product_title",
+          "props": {}
+        },
+        {
+          "id": "product_stock",
+          "type": "product_stock",
+          "props": {}
+        },
+        {
+          "id": "product_price",
+          "type": "product_price",
+          "props": {}
+        },
+        {
+          "id": "variant_picker",
+          "type": "variant_picker",
+          "props": {}
+        },
+        {
+          "id": "purchase_options",
+          "type": "purchase_options",
+          "props": {}
+        },
+        {
+          "id": "product_quantity",
+          "type": "product_quantity",
+          "props": {}
+        },
+        {
+          "id": "add_to_cart",
+          "type": "add_to_cart",
+          "props": {}
+        },
+        {
+          "id": "variant_grid",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "variant_grid",
+            "settings": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "price-breaks",
+      "type": "price_breaks",
+      "props": {
+        "product": "current"
       }
     },
     {

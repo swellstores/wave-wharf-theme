@@ -10,12 +10,12 @@ import type { CollectionData, ProductData, ProductList, SiteInfo, Translate } fr
 //   Add: a plain form posting to /cart/add (the platform script adds without a page load and opens the cart), its box
 //   starting at the product's least quantity and stepping by its multiple, as Swell rounds them anyway. A product with
 //   a choice to make (variants, a required option) or sold only by subscription gets "Choose options", a link to its
-//   page (its size and color grid). With one Add for the whole table, one submit adds every row with a quantity (the
+//   page (its bulk order grid). With one Add for the whole table, one submit adds every row with a quantity (the
 //   core's multi-item add, items[n][product_id|quantity]).
 //   The photos, the pack attribute, the lowest price break and how rows add are the theme's settings, the same in every
 //   table (site.theme_settings: table_photos, pack_attribute, price_breaks, table_add); the sidebar sticks under the
 //   header when it stays in view (ui-kit's --uk-header-sticky).
-//   Prices hidden (the theme's access setting, site.prices_hidden): no price, no Add; "Sign in for prices" instead.
+//   Prices hidden (Store access, site.prices_hidden): no price, no Add; "Sign in for prices" instead.
 //   The page's own list (a category's, all products' or a search's) also gets its heading (trail, name, first
 //   paragraph), its subcategories and filters beside the table (under it on a phone, after a Filter link), the sort,
 //   the count and page links; the search page gets the search box. Any other list is a plain table with a heading.
