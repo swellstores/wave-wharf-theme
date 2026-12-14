@@ -14,7 +14,7 @@ export const schema = {
   icon: 'list',
   fields: [
     { id: 'product', type: 'product', label: 'Product', default: 'current' },
-    { id: 'heading', type: 'text', label: 'Heading (blank: the store text\'s)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Leave empty to use the words from Store text.' },
     { id: 'text', type: 'text', label: 'Line under the heading', default: 'Enter a quantity for each variant you need.' },
     { id: 'add_mode', type: 'select', label: 'Adding (now a theme setting)', options: ['each row', 'all at once'], retired: true },
   ],

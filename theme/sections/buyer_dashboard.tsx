@@ -10,14 +10,14 @@ export const schema = {
   label: 'Buyer dashboard',
   icon: 'home',
   fields: [
-    { id: 'heading', type: 'text', label: 'Heading (blank: the store text\'s)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Leave empty to use the words from Store text.' },
     { id: 'text', type: 'textarea', label: 'Line under the heading', default: 'Order by SKU, reorder from your history or browse the catalog. Your account\'s prices apply everywhere.' },
     { id: 'quick_href', type: 'url', label: 'Quick order page', default: '/pages/quick-order' },
     { id: 'quotes', type: 'select', label: 'Quotes shortcut', options: ['show', 'hide'], default: 'show' },
     {
       id: 'notices', type: 'list', label: 'Notices', max: 4,
       item: [
-        { id: 'date', type: 'text', label: 'Date or label (e.g. Dec 18)' },
+        { id: 'date', type: 'text', label: 'Date or label', help: 'For example, Dec 18.' },
         { id: 'text', type: 'text', label: 'Notice' },
         { id: 'link_label', type: 'text', label: 'Link label' },
         { id: 'link_href', type: 'url', label: 'Link' },

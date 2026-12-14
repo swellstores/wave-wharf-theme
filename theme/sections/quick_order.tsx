@@ -14,7 +14,7 @@ export const schema = {
   label: 'Quick order',
   icon: 'list',
   fields: [
-    { id: 'heading', type: 'text', label: 'Heading (blank: the store text\'s)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Leave empty to use the words from Store text.' },
     { id: 'text', type: 'textarea', label: 'Text under the heading', default: 'Know your SKUs? Enter them with quantities, or paste a list from a spreadsheet. Quantities round up to case sizes.' },
     { id: 'rows', type: 'select', label: 'Rows shown before "More rows"', options: ['3', '5', '10'], default: '5' },
     { id: 'paste', type: 'select', label: '"Paste a list" box', options: ['open', 'closed', 'hide'], default: 'closed' },

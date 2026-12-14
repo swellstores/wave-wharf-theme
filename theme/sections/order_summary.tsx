@@ -16,7 +16,7 @@ export const schema = {
   icon: 'cart',
   fields: [
     { id: 'cart', type: 'cart', label: 'Cart', default: 'current' },
-    { id: 'cross_sells', type: 'product_list', label: 'Add to this order (the cart\'s cross-sells)', max: 4, default: { from: 'cart_cross_sells', limit: 4 } },
+    { id: 'cross_sells', type: 'product_list', label: 'Add to this order', help: 'The cart\'s cross-sells.', max: 4, default: { from: 'cart_cross_sells', limit: 4 } },
     { id: 'po', type: 'select', label: 'PO number', options: ['show', 'hide'], default: 'show' },
     { id: 'note', type: 'select', label: 'Delivery notes', options: ['show', 'hide'], default: 'show' },
     { id: 'coupon', type: 'select', label: 'Coupon', options: ['show', 'hide'], default: 'show' },

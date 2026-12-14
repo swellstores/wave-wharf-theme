@@ -12,7 +12,7 @@ export const schema = {
   icon: 'user',
   fields: [
     { id: 'auth', type: 'auth', label: 'Sign-in form', default: 'current' },
-    { id: 'apply_heading', type: 'text', label: 'Application heading (blank: the store text\'s)' },
+    { id: 'apply_heading', type: 'text', label: 'Application heading', help: 'Leave empty to use the words from Store text.' },
     { id: 'apply_text', type: 'textarea', label: 'Application text', default: 'Open a wholesale account to see your prices, order by SKU and reorder in a few clicks.' },
     {
       id: 'benefits', type: 'list', label: 'What an account gives', max: 6,

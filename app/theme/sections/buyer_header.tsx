@@ -17,7 +17,7 @@ export const schema = {
   fields: [
     { id: 'menu', type: 'menu', label: 'Menu', default: 'main_menu' },
     { id: 'utility', type: 'select', label: 'Line above the header', options: ['show', 'hide'], default: 'show' },
-    { id: 'utility_text', type: 'text', label: 'Words on that line (blank: none)', default: 'Wholesale ordering for approved business accounts' },
+    { id: 'utility_text', type: 'text', label: 'Words on that line', help: 'Leave empty for no words.', default: 'Wholesale ordering for approved business accounts' },
     { id: 'apply_link', type: 'select', label: '"Apply for an account" link on that line', options: ['show', 'hide'], default: 'show' },
     { id: 'apply_href', type: 'url', label: 'Application page (now a theme setting)', retired: true },
     { id: 'quick_order', type: 'select', label: 'Quick order button (now a theme setting)', options: ['show', 'hide'], retired: true },

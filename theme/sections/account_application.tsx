@@ -12,7 +12,7 @@ export const schema = {
   label: 'Account application',
   icon: 'user',
   fields: [
-    { id: 'heading', type: 'text', label: 'Heading (blank: the store text\'s)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Leave empty to use the words from Store text.' },
     { id: 'text', type: 'textarea', label: 'Text under the heading', default: 'Tell us about your business. We review every application and reply by email.' },
     {
       id: 'steps', type: 'list', label: 'What happens next', max: 5,
@@ -23,7 +23,7 @@ export const schema = {
         { title: 'Order at your prices', text: 'Quick order, reorders, quotes and more.' },
       ],
     },
-    { id: 'optional', type: 'select', label: 'Optional fields (phone, tax id, website, type, city, country)', options: ['show', 'hide'], default: 'show' },
+    { id: 'optional', type: 'select', label: 'Optional fields', help: 'Phone, tax id, website, type, city, and country.', options: ['show', 'hide'], default: 'show' },
     { id: 'message', type: 'select', label: 'Message box', options: ['show', 'hide'], default: 'show' },
   ],
 } as const;

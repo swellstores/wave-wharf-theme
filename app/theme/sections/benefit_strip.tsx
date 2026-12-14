@@ -14,7 +14,7 @@ export const schema = {
         { id: 'icon', type: 'select', label: 'Icon', options: ['truck', 'clock', 'shield', 'box', 'return', 'chat', 'check'], default: 'check' },
         { id: 'title', type: 'text', label: 'Title' },
         { id: 'text', type: 'text', label: 'Line' },
-        { id: 'link_href', type: 'url', label: 'Link (optional)' },
+        { id: 'link_href', type: 'url', label: 'Link', help: 'Optional.' },
       ],
       default: [
         { icon: 'box', title: 'Order by SKU', text: 'Quick order and reorders in seconds' },
@@ -22,7 +22,7 @@ export const schema = {
         { icon: 'chat', title: 'Quotes on request', text: 'Ask for volume pricing from your cart' },
       ],
     },
-    { id: 'phone', type: 'select', label: 'Store phone (from the store\'s settings)', options: ['show', 'hide'], default: 'show' },
+    { id: 'phone', type: 'select', label: 'Store phone', help: 'Taken from the store\'s settings.', options: ['show', 'hide'], default: 'show' },
   ],
 } as const;
 

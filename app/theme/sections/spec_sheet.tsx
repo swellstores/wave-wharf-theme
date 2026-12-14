@@ -10,9 +10,9 @@ export const schema = {
   icon: 'list',
   fields: [
     { id: 'product', type: 'product', label: 'Product', default: 'current' },
-    { id: 'specs', type: 'select', label: 'Specifications (the product\'s attributes)', options: ['show', 'hide'], default: 'show' },
+    { id: 'specs', type: 'select', label: 'Specifications', help: 'Shows the product\'s attributes.', options: ['show', 'hide'], default: 'show' },
     {
-      id: 'notes', type: 'list', label: 'Notes on every product (delivery, returns, documents)', max: 5,
+      id: 'notes', type: 'list', label: 'Notes on every product', help: 'For example, delivery, returns, or documents.', max: 5,
       item: [{ id: 'title', type: 'text', label: 'Title' }, { id: 'body', type: 'textarea', label: 'Text' }],
       default: [],
     },
