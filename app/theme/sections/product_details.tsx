@@ -1,16 +1,31 @@
 import type { ReactElement } from 'react';
-import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { Breadcrumbs, Container, Heading, Icon, Image, pricesHiddenFor, ProductForm, RichText, SellList } from 'ui-kit';
+import type { ProductData, SiteInfo, Translate } from 'ui-kit';
+import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
 
 // Everything about the product comes from the store: its name, photos, price, options, stock, attributes, purchase
-// options, bundle items, category and rating. The fields here are the merchant's own promises and notes; fixed words
-// come from Store text. The retired fields held a hand-made product (name, price, photos, colors,
-// sizes, reviews, specifications, links) or a badge every product would show: templates that still hold them save and
-// render, and they are not shown.
+// options, bundle items, category and rating. The info column beside the photos is blocks (2026-11-25), in the order the
+// merchant sets: the trail, name, rating, price, variant picker, purchase options, quantity and buy buttons share one
+// product form wherever they sit (ui-kit ProductInfo), and the description, specifications, collapsible rows, text,
+// promises, up-sells, add-ons and app blocks go anywhere between them. The buy buttons can be hidden, never removed. The retired
+// fields held a hand-made product (name, price, photos, colors, sizes, reviews, specifications, links), a badge every
+// product would show, or what blocks hold now (the quantity box, attributes, up-sells, promises and details: a template
+// from before blocks gets them as blocks, blocks-migrate.ts); templates that still hold them save and render, and they
+// are not shown.
+// The settings (2026-11-30) lay out the photos: their side, the gallery (thumbnails below or beside the large photo, or
+// every photo large in a stacked grid), the photos' shape and fit, a zoom, which column stays in view on wide screens
+// and the columns' widths. Their defaults are the layout from before them, markup and all: a setting only changes the
+// page when it is changed.
 export const schema = {
   label: 'Product details',
   fields: [
     { id: 'product', type: 'product', label: 'Product', default: 'current' },
+    { id: 'image_position', type: 'select', label: 'Photo position', options: ['left', 'right'], default: 'left' },
+    { id: 'gallery', type: 'select', label: 'Gallery', options: ['thumbnails below', 'thumbnails beside', 'stacked grid'], default: 'thumbnails below' },
+    { id: 'aspect', type: 'select', label: 'Photo shape', options: ['natural', 'square', 'portrait'], default: 'square' },
+    { id: 'fit', type: 'select', label: 'Photo fit (cover fills the shape, contain shows the whole photo)', options: ['cover', 'contain'], default: 'cover' },
+    { id: 'zoom', type: 'select', label: 'Photo zoom', options: ['off', 'on hover', 'on click'], default: 'off' },
+    { id: 'sticky', type: 'select', label: 'Stays in view while scrolling (wide screens)', options: ['photos', 'details', 'neither'], default: 'photos' },
+    { id: 'split', type: 'select', label: 'Column widths', options: ['photos wider', 'photos much wider', 'even', 'details wider'], default: 'photos wider' },
     { id: 'home_label', type: 'text', label: 'Breadcrumb: home link', retired: true },
     { id: 'breadcrumb_label', type: 'text', label: 'Breadcrumb name (for screen readers)', retired: true },
     { id: 'cta_label', type: 'text', label: 'Add to cart button', retired: true },
@@ -21,30 +36,28 @@ export const schema = {
     { id: 'was_label', type: 'text', label: 'Sale: word before the old price (for screen readers)', retired: true },
     { id: 'now_label', type: 'text', label: 'Sale: word before the new price (for screen readers)', retired: true },
     { id: 'quantity_label', type: 'text', label: 'Quantity label (empty: no quantity box)', retired: true },
-    { id: 'show_quantity', type: 'select', label: 'Quantity box', options: ['show', 'hide'], default: 'show' },
+    { id: 'show_quantity', type: 'select', label: 'Quantity box', options: ['show', 'hide'], retired: true },
     { id: 'purchase_label', type: 'text', label: 'Purchase options heading', retired: true },
     { id: 'one_time_label', type: 'text', label: 'One-time purchase', retired: true },
     { id: 'subscribe_label', type: 'text', label: 'Subscription', retired: true },
     { id: 'trial_label', type: 'text', label: 'Trial', retired: true },
-    { id: 'pairs', type: 'product_list', label: 'Pairs with (the product\'s up-sells)', max: 4, default: { from: 'up_sells', limit: 3 } },
-    { id: 'show_attributes', type: 'select', label: 'Product attributes', options: ['show', 'hide'], default: 'show' },
+    { id: 'pairs', type: 'product_list', label: 'Pairs with (the product\'s up-sells)', max: 4, retired: true },
+    { id: 'show_attributes', type: 'select', label: 'Product attributes', options: ['show', 'hide'], retired: true },
     { id: 'bundle_label', type: 'text', label: 'Bundle items heading', retired: true },
     { id: 'rating_label', type: 'text', label: 'Rating ({average} and {count} are filled in)', retired: true },
     {
-      id: 'points', type: 'list', label: 'Promises', max: 4,
+      id: 'points', type: 'list', label: 'Promises', max: 4, retired: true,
       item: [
         { id: 'icon', type: 'select', label: 'Icon', options: ['truck', 'return', 'shield', 'leaf', 'clock', 'check'], default: 'check' },
         { id: 'text', type: 'text', label: 'Text' },
       ],
-      default: [],
     },
     {
-      id: 'details', type: 'list', label: 'Details on every product (put product facts in its description or attributes)', max: 6,
+      id: 'details', type: 'list', label: 'Details on every product (put product facts in its description or attributes)', max: 6, retired: true,
       item: [
         { id: 'title', type: 'text', label: 'Title' },
         { id: 'body', type: 'textarea', label: 'Text' },
       ],
-      default: [],
     },
     { id: 'breadcrumbs', type: 'list', label: 'Breadcrumb', retired: true, item: [{ id: 'label', type: 'text' }, { id: 'href', type: 'url' }] },
     { id: 'title', type: 'text', label: 'Product name', retired: true },
@@ -65,141 +78,151 @@ export const schema = {
     { id: 'cta_href', type: 'url', label: 'Button link', retired: true },
     { id: 'badge', type: 'text', label: 'Badge', retired: true },
   ],
-  blocks: { types: ['text'], max: 4 },
+  blocks: {
+    types: [
+      'product_breadcrumbs', 'product_title', 'product_rating', 'product_price', 'variant_picker', 'purchase_options', 'product_quantity', 'add_to_cart',
+      'product_description', 'product_specs', 'product_stock', 'collapsible_row', 'text', 'video', 'pairs_with', 'bundle_items', 'promises', 'product_addons', 'app_block',
+    ],
+    max: 30,
+    default: [
+      { type: 'product_breadcrumbs' }, { type: 'product_title' }, { type: 'product_rating' }, { type: 'product_price' }, { type: 'variant_picker' },
+      { type: 'purchase_options' }, { type: 'product_quantity' }, { type: 'add_to_cart' }, { type: 'pairs_with', props: { products: { from: 'up_sells', limit: 3 } } },
+      { type: 'product_description' }, { type: 'bundle_items' }, { type: 'product_specs' },
+    ],
+    required: ['add_to_cart'],
+    // a template from before blocks: its old settings as blocks (blocks-migrate.ts)
+    migrate: [
+      { block: 'product_quantity', when: { show_quantity: 'hide' }, hide: true },
+      { block: 'product_specs', when: { show_attributes: 'hide' }, hide: true },
+      { block: 'pairs_with', props: { products: 'pairs' } },
+      { add: 'promises', props: { points: 'points' }, after: 'product_specs' },
+      { add: 'collapsible_row', items: 'details', props: { title: 'title', text: 'body' }, set: { open: 'closed' }, first: { open: 'open' }, after: 'product_specs' },
+    ],
+  },
 } as const;
 
+// The Title block's heading has no margin in a product column (ui-kit.css); here it keeps its room above the rating or
+// whatever follows it in the heading. The gallery stays in view beside the info column (under a sticky header:
+// --uk-header-sticky) only while there are two columns: on a phone (one column, ui-kit's .uk-split up to 900 px) it
+// scrolls with the page, never over the name and price. The settings' classes (never on a default layout): pd-right
+// (the photos in the second column), pd-stick-details or pd-stick-neither (the details column stays in view instead, or
+// neither; a stacked grid, long by design, never does), pd-beside (the thumbnails in a column beside the large photo on
+// wide screens, the outer side; below it on a phone), pd-stacked (the other photos large, two to a row), pd-contain (the
+// whole photo in its shape). A zoom is [data-site-zoom] on a large photo: "hover" zooms where the pointer is while it is
+// over the photo, "click" from a click to the next (a tap in either); the platform script moves the zoom's center with
+// the pointer (--uk-zoom-x, --uk-zoom-y) and keeps data-zoomed after a click; without it a hover zooms on the middle.
+export const styles = `
+& .uk-product-head > [data-block-type="product_title"]:has(~ [data-block]:not(:empty)) > .uk-heading:last-child { margin-bottom: .45em; }
+@media (min-width: 901px) { & .uk-split:not(.pd-stick-details):not(.pd-stick-neither) > .pd-gallery:not(.pd-stacked) { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
+@media (min-width: 901px) { & .pd-stick-details > .uk-product-info { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
+@media (min-width: 901px) { & .pd-right > .pd-gallery { order: 1; } }
+& .pd-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+@media (min-width: 901px) { & .pd-beside { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start; } }
+@media (min-width: 901px) { & .pd-beside > .pd-thumbs { order: -1; grid-template-columns: minmax(0, 1fr); align-content: start; align-self: stretch; margin: 0; overflow-y: auto; contain: size; scrollbar-width: thin; } }
+@media (min-width: 901px) { & .pd-right .pd-beside { grid-template-columns: minmax(0, 1fr) 88px; } }
+@media (min-width: 901px) { & .pd-right .pd-beside > .pd-thumbs { order: 1; } }
+& .pd-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 12px 0 0; padding: 0; list-style: none; }
+& .pd-contain .uk-media > img { object-fit: contain; }
+& [data-site-zoom] { cursor: zoom-in; }
+& [data-site-zoom] > img { transition: transform .25s ease; transform-origin: var(--uk-zoom-x, 50%) var(--uk-zoom-y, 50%); }
+& [data-site-zoom][data-zoomed] { cursor: zoom-out; }
+& [data-site-zoom][data-zoomed] > img { transform: scale(2); }
+@media (hover: hover) { & [data-site-zoom="hover"]:hover > img { transform: scale(2); } }
+@media (prefers-reduced-motion: reduce) { & [data-site-zoom] > img { transition: none; } }
+`;
+
 type Props = {
-  blocks?: ReactElement[]; // core text blocks, under the buy box
-  t: Translate; show_quantity?: string; pairs?: ProductList | null;
-  product?: ProductData | null; site?: SiteInfo;     show_attributes?: string;   points?: { icon?: 'truck' | 'return' | 'shield' | 'leaf' | 'clock' | 'check'; text?: string }[]; details?: { title?: string; body?: string }[];
+  blocks?: ReactElement[]; t: Translate; product?: ProductData | null; site?: SiteInfo;
+  image_position?: string; gallery?: string; aspect?: string; fit?: string; zoom?: string; sticky?: string; split?: string;
 };
 
+// A select's value, else its default (a value no option names: a template from before a setting).
+const pick = <T extends string>(v: unknown, options: readonly T[], dflt: T): T => (options.includes(v as T) ? (v as T) : dflt);
+// The columns' shares (photos, details): "photos wider" is the layout from before the setting.
+const SPLITS: readonly [string, number, number][] = [['photos wider', 1.15, 1], ['photos much wider', 1.5, 1], ['even', 1, 1], ['details wider', 1, 1.25]];
+const SQUARE = '1 / 1';
+const PORTRAIT = '4 / 5';
+const THUMB = 88; // a thumbnail column's width beside the photo, and the gap after it (12)
+// The large photo's sizes: the whole width less the gutters on a phone; on wider screens its column's share of the
+// container's width (to 1200 px: 100vw less 96 px of gutters and a 6vw gap), less `less` px (a thumbnail column). A
+// stacked grid's other photos (half): half of that, less half the gap between them.
+const sizesOf = (share: number, less = 0, half = false) =>
+  `(max-width: 900px) calc(${half ? '50vw - 30px' : '100vw - 48px'}), (max-width: 1200px) calc(${(94 * share).toFixed(1)}vw - ${Math.round(96 * share + less)}px), ${Math.round(1032 * share - less)}px`;
+
 // The gallery: the selected variant's photo (else the product's first) large, marked for the platform script, which
-// swaps it for the chosen variant's; then every photo of the product, wrapping; a plain tile without one. Beside it:
-// the trail Home › category › product, the name, the rating (only with a reviews app's), the add-to-cart form (the
-// page's own: the selected variant's price, every option, stock states, purchase options, quantity), the description,
-// the bundle's items, the attributes, then the merchant's promises and notes. Nothing without a product. Only the
-// page's own product (its address is the page's) has the page's heading (h1) and the primary form (the one whose
-// choice goes into the address); another product shown here has an h2. Each thumbnail links to its photo, which the
-// platform script shows in the large image instead (data-site-photo); its name is the photo's caption (its alt, when that
-// is not the product's name), else "Photo 2" in the store's words.
+// swaps it for the chosen variant's; then every photo of the product as a thumbnail, wrapping (below it, or in a column
+// beside it), or (a stacked grid) every other photo large, two to a row; a plain tile without one. Beside it: the info
+// column of blocks (ProductInfo: one product form for them all). Nothing but the blocks without a product.
+// Only the page's own product (its address is the page's) has the page's heading (h1, the Title block's) and the primary
+// form (the one whose choice goes into the address). Each thumbnail links to its photo, which the platform script shows
+// in the large image instead (data-site-photo); its name is the photo's caption (its alt, when that is not the product's
+// name), else "Photo 2" in the store's words. A natural shape is the large photo's own (a square without one); the
+// thumbnails stay square.
 export default function ProductDetails(p: Props) {
   const { t } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
-  // no product: the merchant's text blocks alone
   if (!item) return <>{p.blocks}</>;
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const main = item.selected?.image ?? item.image;
   const photos = Array.isArray(item.images) ? item.images : [];
-  const points = (p.points ?? []).filter((pt) => pt.text);
-  const details = (p.details ?? []).filter((d) => d.title || d.body);
-  const attributes = p.show_attributes === 'hide' ? [] : item.attributes.filter((a) => a.values.length);
-  const rating = item.rating && t('product.rating') ? item.rating : null;
-  const labels = {
-    add: t('product.add_to_cart'), sold_out: t('product.sold_out'), unavailable: t('product.unavailable'), preorder: t('product.preorder'), backorder: t('product.backorder'),
-    was: t('product.was'), now: t('product.now'), quantity: p.show_quantity === 'hide' ? '' : t('common.quantity'), purchase: t('product.purchase_options'), one_time: t('product.one_time'),
-    subscribe: t('product.subscribe'), trial: t('product.trial'), save: (percent: number) => t('product.save', { percent }),
-    delivered: (every: string) => t('product.delivered', { every }), billed: (every: string) => t('product.billed', { every }),
-    payments: (count: number) => t('product.payments', { count }), trial_then: (days: string, price: string) => t('product.trial_then', { days, price }),
-    promise: t('product.promise'),
-  };
+  const right = pick(p.image_position, ['left', 'right'], 'left') === 'right';
+  const gallery = pick(p.gallery, ['thumbnails below', 'thumbnails beside', 'stacked grid'], 'thumbnails below');
+  const aspect = pick(p.aspect, ['natural', 'square', 'portrait'], 'square');
+  const contain = pick(p.fit, ['cover', 'contain'], 'cover') === 'contain';
+  const zoomTo = pick(p.zoom, ['off', 'on hover', 'on click'], 'off');
+  const zoom = zoomTo === 'on hover' ? 'hover' : zoomTo === 'on click' ? 'click' : undefined;
+  const sticky = pick(p.sticky, ['photos', 'details', 'neither'], 'photos');
+  const [, photoShare, detailShare] = SPLITS.find((x) => x[0] === p.split) ?? SPLITS[0];
+  const stacked = gallery === 'stacked grid';
+  const beside = gallery === 'thumbnails beside' && photos.length > 1;
+  const shapeOf = (ph: typeof main) => (aspect === 'portrait' ? PORTRAIT : aspect === 'natural' && ph?.width && ph.height ? `${ph.width} / ${ph.height}` : SQUARE);
+  const share = photoShare / (photoShare + detailShare);
+  const cols = right ? [detailShare, photoShare] : [photoShare, detailShare];
+  const split = ['uk-split', right && 'pd-right', sticky !== 'photos' && `pd-stick-${sticky}`].filter(Boolean).join(' ');
+  const galleryClass = ['pd-gallery', beside && 'pd-beside', stacked && 'pd-stacked', contain && 'pd-contain'].filter(Boolean).join(' ');
+  const radius = 'var(--uk-radius-image, var(--uk-radius-lg))';
+  // a stacked grid's other photos: every photo but the large one (with its place among the product's photos)
+  const rest = stacked ? photos.flatMap((ph, i) => (ph.url === main?.url ? [] : [{ ph, i }])) : [];
+  // the thumbnails, each a link to its photo
+  const thumbs = photos.map((ph, i) => (
+    <li key={i}>
+      <a href={ph.url} data-site-photo="" aria-current={ph.url === main?.url ? 'true' : undefined} className="uk-media" style={{ aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-sm)' }}>
+        <Image image={ph} alt={ph.alt && ph.alt !== item.name ? ph.alt : t('product.photo', { number: i + 1 }) || `${item.name} ${i + 1}`} sizes="120px" />
+      </a>
+    </li>
+  ));
   return (
     <section style={{ padding: 'var(--uk-space-7) 0 var(--uk-space-8)' }}>
       <Container>
-        <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)', gap: 'clamp(32px, 6vw, 72px)', alignItems: 'start' }}>
-          <div style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}>
-            <div className="uk-media" style={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
+        <div className={split} style={{ gridTemplateColumns: `minmax(0, ${cols[0]}fr) minmax(0, ${cols[1]}fr)`, gap: 'clamp(32px, 6vw, 72px)', alignItems: 'start' }}>
+          <div className={galleryClass}>
+            <div className="uk-media" style={{ position: 'relative', aspectRatio: shapeOf(main), borderRadius: radius }} data-site-zoom={main ? zoom : undefined}>
               {main ? (
-                <Image image={main} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(50.3vw - 51px), 552px" priority variantImage />
+                <Image image={main} sizes={sizesOf(share, beside ? THUMB + 12 : 0)} priority variantImage />
               ) : (
-                <span style={{ display: 'inline-grid', color: 'var(--uk-color-text-subtle)' }}><Icon name="bag" size={72} /></span>
+                <span className='uk-media-icon' style={{ display: 'inline-grid', color: 'var(--uk-color-text-subtle)' }}><Icon name="bag" size={72} /></span>
               )}
             </div>
-            {photos.length > 1 ? (
-              <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 12, margin: '12px 0 0', padding: 0, listStyle: 'none' }}>
-                {photos.map((ph, i) => (
+            {stacked ? (rest.length ? (
+              <ul className="pd-stack">
+                {rest.map(({ ph, i }) => (
                   <li key={i}>
-                    <a href={ph.url} data-site-photo="" aria-current={ph.url === main?.url ? 'true' : undefined} className="uk-media" style={{ aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-sm)' }}>
-                      <Image image={ph} alt={ph.alt && ph.alt !== item.name ? ph.alt : t('product.photo', { number: i + 1 }) || `${item.name} ${i + 1}`} sizes="120px" />
-                    </a>
+                    <div className="uk-media" style={{ aspectRatio: shapeOf(ph), borderRadius: radius }} data-site-zoom={zoom}>
+                      <Image image={ph} alt={ph.alt && ph.alt !== item.name ? ph.alt : t('product.photo', { number: i + 1 }) || `${item.name} ${i + 1}`} sizes={sizesOf(share / 2, 6, true)} />
+                    </div>
                   </li>
                 ))}
               </ul>
-            ) : null}
+            ) : null) : photos.length < 2 ? null : beside ? (
+              <ul className="pd-thumbs">{thumbs}</ul>
+            ) : (
+              <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 12, margin: '12px 0 0', padding: 0, listStyle: 'none' }}>{thumbs}</ul>
+            )}
           </div>
-          <div style={{ display: 'grid', gap: 'var(--uk-space-5)', paddingTop: 4 }}>
-            <div>
-              <div style={{ marginBottom: 'var(--uk-space-3)' }}>
-                <Breadcrumbs items={[t('navigation.home') ? { name: t('navigation.home'), url: '/' } : null, item.category, { name: item.name, url: item.url }]} label={t('navigation.breadcrumb')} />
-              </div>
-              <Heading level={own ? 1 : 2} size="xl">{item.name}</Heading>
-              {rating ? (
-                <p style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '-4px 0 0', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
-                  <span aria-hidden="true" style={{ display: 'inline-flex', gap: 2, color: 'var(--uk-color-highlight)' }}>
-                    {Array.from({ length: Math.round(Math.min(5, Math.max(0, rating.average))) }, (_, i) => <Icon key={i} name="star" size={16} />)}
-                  </span>
-                  {t('product.rating', { average: String(Math.round(rating.average * 10) / 10), count: String(rating.count) })}
-                </p>
-              ) : null}
-            </div>
-            <ProductForm product={item} labels={labels} primary={own} locale={p.site?.locale} pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} />
-            {p.blocks}
-            {p.pairs?.items?.length ? (
-              <div>
-                {t('product.pairs_with') ? <h2 style={{ margin: '0 0 var(--uk-space-3)', fontSize: 'var(--uk-text-sm)', fontWeight: 700, color: 'var(--uk-color-heading)' }}>{t('product.pairs_with')}</h2> : null}
-                <SellList list={p.pairs} pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ add: t('product.quick_add'), choose: t('product.choose'), was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out') }} />
-              </div>
-            ) : null}
-            {item.description.length ? (
-              <div style={{ fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}><RichText value={item.description} /></div>
-            ) : null}
-            {item.bundle.length && t('product.bundle') ? (
-              <div>
-                <h2 style={{ margin: '0 0 var(--uk-space-2)', fontSize: 'var(--uk-text-sm)', fontWeight: 700, color: 'var(--uk-color-heading)' }}>{t('product.bundle')}</h2>
-                <ul style={{ display: 'grid', gap: 6, margin: 0, padding: 0, listStyle: 'none', fontSize: 'var(--uk-text-sm)' }}>
-                  {item.bundle.map((b, i) => (
-                    <li key={i}>
-                      {`${b.quantity} × `}
-                      {b.url ? <a href={b.url} style={{ color: 'inherit', textUnderlineOffset: 3 }}>{b.name}</a> : b.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            {attributes.length ? (
-              <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 'var(--uk-space-4)', margin: 0, padding: 'var(--uk-space-4) 0', borderTop: '1px solid var(--uk-color-line)', borderBottom: '1px solid var(--uk-color-line)' }}>
-                {attributes.map((a) => (
-                  <div key={a.id}>
-                    <dt style={{ fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-muted)' }}>{a.name}</dt>
-                    <dd style={{ margin: 'var(--uk-space-1) 0 0', fontSize: 'var(--uk-text-md)', fontWeight: 600, color: 'var(--uk-color-heading)' }}>{a.values.join(', ')}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            {points.length ? (
-              <ul style={{ display: 'grid', gap: 'var(--uk-space-3)', margin: 0, padding: 'var(--uk-space-4)', background: 'var(--uk-color-muted-bg)', borderRadius: 'var(--uk-radius-md)', listStyle: 'none', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
-                {points.map((pt, i) => (
-                  <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ flex: 'none', display: 'inline-grid', color: 'var(--uk-color-accent)' }}><Icon name={pt.icon ?? 'check'} size={18} /></span>
-                    {pt.text}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {details.length ? (
-              <div style={{ borderTop: '1px solid var(--uk-color-line)' }}>
-                {details.map((d, i) => (
-                  <details key={i} className="uk-disclosure" open={i === 0}>
-                    <summary>
-                      {d.title}
-                      <Icon name="chevron" size={18} />
-                    </summary>
-                    <p>{d.body}</p>
-                  </details>
-                ))}
-              </div>
-            ) : null}
-          </div>
+          <ProductInfo
+            product={item} primary={own} locale={p.site?.locale} blocks={p.blocks} style={{ paddingTop: 4 }}
+            pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })}
+          />
         </div>
       </Container>
     </section>

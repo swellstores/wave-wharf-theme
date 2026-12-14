@@ -165,7 +165,7 @@ export default function ProductTable(p: Props) {
   const filtersOn = own && !search && p.filters !== 'hide' && ((list?.filters?.length ?? 0) > 0 || (list?.active_filters?.length ?? 0) > 0);
   const kids = category && Array.isArray(category.children) ? category.children : [];
   const side = own && !search && (filtersOn || kids.length > 0);
-  const title = p.heading || (category ? category.name : search ? t('search.results') : '');
+  const title = p.heading || (category ? category.name : search ? (list?.query && items.length ? t('search.results', { count: list.total ?? items.length, query: list.query }) : t('search.search')) : '');
   const lead = category && own ? (category.description ?? []).find((b) => b && b.kind === 'p' && b.text)?.text ?? '' : '';
   const signIn = `/account/login?return=${encodeURIComponent(site?.page.path ?? '/')}`;
   const to = { link: safeUrl(p.link_href), filters: `#${anchor}-filters`, signIn };

@@ -15,7 +15,7 @@ export const schema = {
     { id: 'link_label', type: 'text', label: 'Link label', default: 'View all' },
     { id: 'link_href', type: 'url', label: 'Link', default: '/products' },
     { id: 'columns', type: 'select', label: 'Columns', options: ['4', '3'], default: '4' },
-    { id: 'card', type: 'select', label: 'Product cards (badges: sale, sold out; swap: 2nd photo on hover)', options: ['plain', 'badges', 'swap', 'both'], default: 'plain' },
+    { id: 'card', type: 'select', label: 'Product cards', options: ['plain', 'badges', 'swap', 'both'], default: 'plain' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'sand'], default: 'page' },
     { id: 'products', type: 'product_list', label: 'Store products', max: 24, filters: true, default: { from: 'all', sort: 'best_selling', limit: 4 } },
     { id: 'count_label', type: 'text', label: 'Product count ({count} is filled in; empty: no count)', retired: true },
@@ -67,11 +67,16 @@ type Props = {
 // The page's own list (a collection's, which has sort options) gets a bar with its count and sort, its filters behind a
 // Filter disclosure (closed even while filters are chosen, so a filtered page opens at its products; the chosen filters'
 // removal links show below it), the no-results text when the chosen filters match nothing, and its page links; with no
-// products at all, only its no-products text. Another list shows nothing without products or cards.
+// products at all, only its no-products text. Another list shows nothing without products or cards. A grid with a link
+// but no heading or eyebrow of its own (2026-11-23 usability test: a build that emptied the theme's words left a lone
+// "Shop all") is headed by the Store text's: "You may also like" on a product page, "Popular right now" elsewhere.
+// The page's own list loads its first row's photos at once: the first two cards' at high priority, the rest eager
+// (2026-12-03: four at high priority shared the bandwidth, and on a phone two of them were below the fold).
 export default function ProductGrid(p: Props) {
   const { t } = p;
   const anchor = useId();
-  const { eyebrow, heading, link_label, link_href, columns = '4', tone = 'page', blocks } = p;
+  const { eyebrow, link_label, link_href, columns = '4', tone = 'page', blocks } = p;
+  const heading = p.heading || (link_label && !eyebrow ? t(p.site?.page.kind === 'product' ? 'product.related' : 'collection.popular') : '');
   const list = p.products && typeof p.products === 'object' ? p.products : null;
   const items = Array.isArray(list?.items) ? list.items : [];
   const main = !!list && Array.isArray(list.sort_options) && list.sort_options.length > 0;
@@ -132,7 +137,7 @@ export default function ProductGrid(p: Props) {
         ) : form ? <div style={{ padding: 'var(--uk-space-4) 0' }}>{form}</div> : null}
         {items.length || blocks.length ? (
           <ul className={columns === '3' ? 'uk-grid uk-grid--3 uk-grid--products' : 'uk-grid uk-grid--4 uk-grid--products'} style={{ marginTop: main ? 'var(--uk-space-6)' : undefined }}>
-            {items.map((x, i) => <li key={x.id}><ProductCard product={x} pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out'), sale: t('product.sale') }} level={heading ? 3 : 2} columns={columns === '3' ? 3 : 4} priority={main && i < (columns === '3' ? 3 : 4)} badges={p.card === 'badges' || p.card === 'both'} swap={p.card === 'swap' || p.card === 'both'} swatches={cards.swatches} />{cards.quick ? <QuickAdd product={x} full pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ add: t('product.quick_add'), choose: t('product.choose') }} /> : null}</li>)}
+            {items.map((x, i) => <li key={x.id}><ProductCard product={x} pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out'), sale: t('product.sale'), rating: (average, count) => t('product.rated', { average, count }) }} level={heading ? 3 : 2} columns={columns === '3' ? 3 : 4} priority={main && i < 2} eager={main && i < (columns === '3' ? 3 : 4)} badges={p.card === 'badges' || p.card === 'both'} swap={p.card === 'swap' || p.card === 'both'} swatches={cards.swatches} />{cards.quick ? <QuickAdd product={x} full pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ add: t('product.quick_add'), choose: t('product.choose') }} /> : null}</li>)}
             {blocks.map((b) => <li key={b.key}>{b}</li>)}
           </ul>
         ) : !none && t('filter.empty') ? (

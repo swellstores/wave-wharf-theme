@@ -18,7 +18,7 @@
     },
     {
       "id": "details",
-      "type": "product_specs",
+      "type": "spec_sheet",
       "props": {
         "product": "current",
         "specs": "show",

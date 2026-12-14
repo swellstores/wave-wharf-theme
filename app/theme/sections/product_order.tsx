@@ -6,7 +6,7 @@ import type { ProductData, SiteInfo, Translate } from 'ui-kit';
 // ui-kit's ProductForm (the selected variant's price, every option, standing orders as Swell subscriptions, a quantity
 // box that starts at the product's minimum and steps by its multiple, add to cart), then the price breaks (Swell's
 // quantity prices, with what each saves: the cart applies them itself) and the quantity rules in words. The
-// description and specifications are product_specs', so the variant grid can sit between them. Prices hidden (the
+// description and specifications are spec_sheet', so the variant grid can sit between them. Prices hidden (the
 // theme's access setting, site.prices_hidden): no price and no form; sign in or apply instead. The pack attribute, the
 // price breaks and the application page are the theme's settings (site.theme_settings: pack_attribute, price_breaks,
 // apply_page); the photos stick under the header when it stays in view (ui-kit's --uk-header-sticky).
@@ -19,7 +19,7 @@ export const schema = {
     { id: 'breaks', type: 'select', label: 'Price breaks (now a theme setting)', options: ['show', 'hide'], retired: true },
     { id: 'apply_href', type: 'url', label: 'Application page (now a theme setting)', retired: true },
   ],
-  blocks: { types: ['text'], max: 4 },
+  blocks: { types: ['text', 'app_block'], max: 8 },
 } as const;
 
 export const styles = `
@@ -43,6 +43,7 @@ export const styles = `
 & .po-stock--wait::before { background: var(--uk-color-highlight); }
 & .po-buy { padding: 20px; border: 1px solid var(--uk-color-line); border-radius: var(--uk-radius-lg); background: var(--uk-color-surface); }
 & .po-buy .uk-product-price { font-size: 26px; color: var(--uk-color-heading); }
+& .po-buy > * + * { margin-top: 14px; }
 & .po-rules { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; font-size: 13px; color: var(--uk-color-text-muted); }
 & .po-rules span { display: inline-flex; align-items: center; gap: 6px; }
 & .po-breaks { width: 100%; border-collapse: collapse; font-size: var(--uk-text-sm); font-variant-numeric: tabular-nums; }
@@ -71,7 +72,7 @@ const skuOf = (x: unknown): string => {
 
 export default function ProductOrder({ t, site, product, blocks }: Props) {
   const item = product && typeof product === 'object' ? product : null;
-  if (!item) return <>{blocks}</>; // no product: the merchant's text blocks alone
+  if (!item) return <>{blocks}</>; // no product: the merchant's blocks alone
   const own = site?.page.kind === 'product' && item.url === site.page.path;
   const hidden = (site as (SiteInfo & { prices_hidden?: unknown }) | undefined)?.prices_hidden === true;
   // the theme's settings (site.theme_settings holds every one with its default; without them, the same defaults)
@@ -137,7 +138,8 @@ export default function ProductOrder({ t, site, product, blocks }: Props) {
                   <a className="uk-button uk-button--secondary" href={to.apply}>{t('buyer.apply')}</a>
                 </div>
               </div>
-            ) : (
+            ) : null}
+            {hidden ? blocks : (
               <div className="po-buy">
                 <ProductForm product={item} labels={labels} primary={own} locale={site?.locale} />
                 {blocks}
