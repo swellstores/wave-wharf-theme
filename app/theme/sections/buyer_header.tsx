@@ -21,7 +21,7 @@ export const schema = {
     { id: 'apply_link', type: 'select', label: '"Apply for an account" link on that line', options: ['show', 'hide'], default: 'show' },
     { id: 'apply_href', type: 'url', label: 'Application page (now a theme setting)', retired: true },
     { id: 'quick_order', type: 'select', label: 'Quick order button (now a theme setting)', options: ['show', 'hide'], retired: true },
-    { id: 'quick_order_href', type: 'url', label: 'Quick order page', default: '/pages/quick-order' },
+    { id: 'quick_order_href', type: 'url', label: 'Quick order page', default: '/wholesale/quick-order' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
     { id: 'accent_colour', type: 'color', label: 'Accent color' },
@@ -100,7 +100,7 @@ export default function BuyerHeader({ t, site, menu, utility, utility_text, appl
   const failed = !!t('errors.try_again') && (notice?.code === 'invalid' || notice?.code === 'unavailable');
   // the theme's settings (site.theme_settings holds every one with its default; without them, the same defaults)
   const ts = site?.theme_settings ?? {};
-  const to = { apply: safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/pages/apply', quick: safeUrl(quick_order_href) ?? '/pages/quick-order', tel: telHref(phone) };
+  const to = { apply: safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/wholesale/apply', quick: safeUrl(quick_order_href) ?? '/wholesale/quick-order', tel: telHref(phone) };
   // the store's CDN resizes: twice the shown width, for sharp screens; the upload's own size, when known, for its shape
   const mark = logo ? {
     src: logo.url.startsWith('https://cdn.swell.store/') && !logo.url.includes('?') ? `${logo.url}?width=${(width ?? 150) * 2}` : logo.url,

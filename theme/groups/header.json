@@ -15,7 +15,7 @@
         "utility": "show",
         "utility_text": "Wholesale ordering for approved business accounts",
         "apply_link": "show",
-        "quick_order_href": "/pages/quick-order"
+        "quick_order_href": "/wholesale/quick-order"
       }
     }
   ]

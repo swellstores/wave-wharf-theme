@@ -65,7 +65,7 @@ export default function OrderSummary({ t, site, cart: c, cross_sells, po, note, 
   const actions = typeof kitAny.AppAction === 'function';
   const poForm = typeof kitAny.PoNumber === 'function';
   const raw = (site as (SiteInfo & { app_flash?: Flash }) | undefined)?.app_flash;
-  const flash = raw && raw.app === 'wholesale' && raw.action === 'request_quote' ? raw : null;
+  const flash = raw && raw.app === 'wholesale_desk' && raw.action === 'request_quote' ? raw : null;
   const values = new Map(Object.entries(flash?.values ?? {}).filter(([, v]) => typeof v === 'string'));
   const errors = new Map(Object.entries(flash?.errors ?? {}).filter(([, v]) => typeof v === 'string'));
   const poNumber = cart && typeof (cart as CartData & { po_number?: unknown }).po_number === 'string' ? (cart as CartData & { po_number: string }).po_number : '';
@@ -104,7 +104,7 @@ export default function OrderSummary({ t, site, cart: c, cross_sells, po, note, 
           {quote !== 'hide' && actions ? (
             <details className="os-quote" open={!!flash || undefined}>
               <summary>{t('order.quote_title')}<Icon name="chevron" size={18} /></summary>
-              <kit.AppAction app="wholesale" action="request_quote" returnTo="/cart" flash={flash}>
+              <kit.AppAction app="wholesale_desk" action="request_quote" returnTo="/cart" flash={flash}>
                 <p>{t('order.quote_text')}</p>
                 <label className="uk-field">
                   <span className="uk-label">{t('order.quote_notes')}</span>

@@ -75,7 +75,7 @@ export default function AccessGate({ t, site, auth, apply_heading, apply_text, b
   const phone = site?.store.support_phone ?? null;
   const email = site?.store.support_email ?? null;
   const applyPage = site?.theme_settings?.apply_page;
-  const to = { apply: safeUrl(typeof applyPage === 'string' ? applyPage : undefined) ?? '/pages/apply', tel: telHref(phone), mail: email ? `mailto:${email}` : undefined };
+  const to = { apply: safeUrl(typeof applyPage === 'string' ? applyPage : undefined) ?? '/wholesale/apply', tel: telHref(phone), mail: email ? `mailto:${email}` : undefined };
   return (
     <section className="ag">
       <Container>

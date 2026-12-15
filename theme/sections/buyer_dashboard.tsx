@@ -12,7 +12,7 @@ export const schema = {
   fields: [
     { id: 'heading', type: 'text', label: 'Heading', help: 'Leave empty to use the words from Store text.' },
     { id: 'text', type: 'textarea', label: 'Line under the heading', default: 'Order by SKU, reorder from your history or browse the catalog. Your account\'s prices apply everywhere.' },
-    { id: 'quick_href', type: 'url', label: 'Quick order page', default: '/pages/quick-order' },
+    { id: 'quick_href', type: 'url', label: 'Quick order page', default: '/wholesale/quick-order' },
     { id: 'quotes', type: 'select', label: 'Quotes shortcut', options: ['show', 'hide'], default: 'show' },
     {
       id: 'notices', type: 'list', label: 'Notices', max: 4,
@@ -65,7 +65,7 @@ type Props = { t: Translate; site?: SiteInfo; heading?: string; text?: string; q
 
 export default function BuyerDashboard({ t, site, heading, text, quick_href, quotes, notices, contact }: Props) {
   const tiles = [
-    ...(site?.theme_settings?.quick_order !== false ? [{ icon: 'box' as const, href: safeUrl(quick_href) ?? '/pages/quick-order', title: t('buyer.tile_quick'), line: t('buyer.tile_quick_text') }] : []),
+    ...(site?.theme_settings?.quick_order !== false ? [{ icon: 'box' as const, href: safeUrl(quick_href) ?? '/wholesale/quick-order', title: t('buyer.tile_quick'), line: t('buyer.tile_quick_text') }] : []),
     { icon: 'return' as const, href: '/account/orders', title: t('buyer.tile_orders'), line: t('buyer.tile_orders_text') },
     ...(quotes !== 'hide' ? [{ icon: 'chat' as const, href: '/account', title: t('buyer.tile_quotes'), line: t('buyer.tile_quotes_text') }] : []),
     { icon: 'user' as const, href: '/account', title: t('buyer.tile_account'), line: t('buyer.tile_account_text') },

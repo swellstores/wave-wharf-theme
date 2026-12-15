@@ -23,9 +23,9 @@
     },
     "apps": [
       {
-        "id": "wholesale",
+        "id": "wholesale_desk",
         "required": true,
-        "min_version": "1.0.0",
+        "min_version": "2.0.2",
         "why": "Account applications and approval, the private storefront, quick order by SKU, quotes and payment terms"
       }
     ]

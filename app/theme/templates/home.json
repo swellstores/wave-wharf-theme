@@ -6,7 +6,7 @@
       "type": "buyer_dashboard",
       "props": {
         "text": "Order by SKU, reorder from your history or browse the catalog. Your account's prices apply everywhere.",
-        "quick_href": "/pages/quick-order",
+        "quick_href": "/wholesale/quick-order",
         "quotes": "show",
         "notices": [],
         "contact": "show"

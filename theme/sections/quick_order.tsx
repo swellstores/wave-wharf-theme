@@ -70,7 +70,7 @@ export default function QuickOrder({ t, site, heading, text, rows, paste, layout
   if (!actions || ts.quick_order === false) return null;
   const hidden = (site as (SiteInfo & { prices_hidden?: unknown }) | undefined)?.prices_hidden === true;
   const raw = (site as (SiteInfo & { app_flash?: Flash }) | undefined)?.app_flash;
-  const flash = raw && raw.app === 'wholesale' && raw.action === 'quick_order' ? raw : null;
+  const flash = raw && raw.app === 'wholesale_desk' && raw.action === 'quick_order' ? raw : null;
   // read through Maps: the field names are built from the row number
   const values = new Map(Object.entries(flash?.values ?? {}).filter(([, v]) => typeof v === 'string'));
   const errors = new Map(Object.entries(flash?.errors ?? {}).filter(([, v]) => typeof v === 'string'));
@@ -79,7 +79,7 @@ export default function QuickOrder({ t, site, heading, text, rows, paste, layout
   const shown = rows === '3' ? 3 : rows === '10' ? 10 : 5;
   const query = typeof site?.page.query === 'string' && site.page.query.startsWith('?') ? site.page.query : '';
   const back = `${site?.page.path ?? '/'}${query}`;
-  const to = { signIn: `/account/login?return=${encodeURIComponent(back)}`, apply: safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/pages/apply' };
+  const to = { signIn: `/account/login?return=${encodeURIComponent(back)}`, apply: safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/wholesale/apply' };
   const filled = (n: number) => !!(v(`sku_${n}`) || v(`qty_${n}`) || e(`sku_${n}`) || e(`qty_${n}`));
   const openMore = ROWS.slice(shown).some(filled);
   const row = (n: number) => (
@@ -114,7 +114,7 @@ export default function QuickOrder({ t, site, heading, text, rows, paste, layout
               </div>
             </div>
           ) : (
-            <kit.AppAction app="wholesale" action="quick_order" returnTo={back} flash={flash}>
+            <kit.AppAction app="wholesale_desk" action="quick_order" returnTo={back} flash={flash}>
               <fieldset className="qo-rows">
                 <legend className="uk-visually-hidden">{t('quick.rows')}</legend>
                 <div className="qo-head" aria-hidden="true"><span /><span>{t('quick.sku')}</span><span style={{ textAlign: 'right' }}>{t('quick.qty')}</span></div>

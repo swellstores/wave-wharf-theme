@@ -29,7 +29,7 @@ export default function Layout({ site, settings, children, t }: Props) {
   const ts = settings ?? {};
   const shopper = site?.shopper;
   if (!site || !shopper || ts.access !== 'approved' || inGroups(shopper, ts.access_groups)) return <>{children}</>;
-  const apply = safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/pages/apply';
+  const apply = safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/wholesale/apply';
   const path = (site.page.path || '/').toLowerCase();
   const open = [apply, ...(typeof ts.open_pages === 'string' ? ts.open_pages.split(',') : [])].map(pathOf);
   const kind = site.page.kind;

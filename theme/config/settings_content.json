@@ -22,7 +22,7 @@
           "description": "Customer group ids, separated by commas (for example: trade, distributor). Leave it empty to let in any signed-in customer."
         },
         {
-          "id": "apply_page", "label": "Application page", "type": "url", "default": "/pages/apply",
+          "id": "apply_page", "label": "Application page", "type": "url", "default": "/wholesale/apply",
           "description": "Where Apply for an account goes: the header, the sign-in page and wherever prices are hidden. While the store is for approved customers only, this page stays open to everyone."
         },
         {

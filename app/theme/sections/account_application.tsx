@@ -62,7 +62,7 @@ type Props = { t: Translate; site?: SiteInfo; heading?: string; text?: string; s
 export default function AccountApplication({ t, site, heading, text, steps, optional, message }: Props) {
   const actions = typeof (kit as Record<string, unknown>).AppAction === 'function';
   const raw = (site as (SiteInfo & { app_flash?: Flash }) | undefined)?.app_flash;
-  const flash = raw && raw.app === 'wholesale' && raw.action === 'apply' ? raw : null;
+  const flash = raw && raw.app === 'wholesale_desk' && raw.action === 'apply' ? raw : null;
   const sent = flash?.message?.tone === 'success';
   const values = new Map(Object.entries(flash?.values ?? {}).filter(([, v]) => typeof v === 'string'));
   const errors = new Map(Object.entries(flash?.errors ?? {}).filter(([, v]) => typeof v === 'string'));
@@ -101,7 +101,7 @@ export default function AccountApplication({ t, site, heading, text, steps, opti
                 <p style={{ margin: 0, fontWeight: 600 }}>{flash?.message?.text || t('application.sent')}</p>
               </div>
             ) : actions ? (
-              <kit.AppAction app="wholesale" action="apply" returnTo={back} flash={flash}>
+              <kit.AppAction app="wholesale_desk" action="apply" returnTo={back} flash={flash}>
                 <fieldset className="ap-set">
                   <legend className="ap-legend">{t('application.business')}</legend>
                   {field('company', t('application.company'), { required: true, max: 120, auto: 'organization' })}

@@ -90,7 +90,7 @@ export default function ProductOrder({ t, site, product, blocks }: Props) {
   const base = item.selected?.price ?? item.price;
   const tiers = (Array.isArray(item.tiers) ? item.tiers : []).filter((x): x is Tier => !!x && Number.isInteger(x.min) && !!x.price).sort((a, b) => a.min - b.min);
   const rows = base && tiers.length ? [...(tiers[0].min > 1 ? [{ min: 1, max: tiers[0].min - 1, price: base }] : []), ...tiers] : [];
-  const to = { signIn: `/account/login?return=${encodeURIComponent(site?.page.path ?? item.url)}`, apply: safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/pages/apply' };
+  const to = { signIn: `/account/login?return=${encodeURIComponent(site?.page.path ?? item.url)}`, apply: safeUrl(typeof ts.apply_page === 'string' ? ts.apply_page : undefined) ?? '/wholesale/apply' };
   const labels = {
     add: t('product.add_to_cart'), sold_out: t('product.sold_out'), unavailable: t('product.unavailable'), preorder: t('product.preorder'), backorder: t('product.backorder'),
     was: t('product.was'), now: t('product.now'), quantity: t('common.quantity'), purchase: t('product.purchase_options'), one_time: t('product.one_time'),
