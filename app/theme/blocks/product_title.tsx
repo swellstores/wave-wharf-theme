@@ -24,7 +24,7 @@ export default function ProductTitle({ sku, t, site, section }: Props) {
   return (
     <>
       {heading}
-      <p className="uk-product-sku" style={{ margin: 0, fontSize: 'var(--uk-text-sm)', fontVariantNumeric: 'tabular-nums', color: 'var(--uk-color-text-subtle)' }}>
+      <p className="uk-product-sku" style={{ margin: 0, fontSize: 'var(--uk-text-sm)', fontFamily: 'var(--uk-font-mono)', fontVariantNumeric: 'tabular-nums', color: 'var(--uk-color-text-subtle)' }}>
         {t ? <span className="uk-visually-hidden">{`${t('product.sku')} `}</span> : null}
         {code}
       </p>

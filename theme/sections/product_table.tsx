@@ -68,7 +68,7 @@ export const styles = `
 & .pt-name { display: block; font-weight: 600; line-height: 1.35; color: var(--uk-color-ink); text-decoration: none; }
 & .pt-name:hover { color: var(--uk-color-accent-text, var(--uk-color-accent)); text-decoration: underline; text-underline-offset: 3px; }
 & .pt-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: 12.5px; color: var(--uk-color-text-muted); }
-& .pt-sku { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', 'Courier New', monospace; font-size: 12px; letter-spacing: .01em; color: var(--uk-color-text-subtle); }
+& .pt-sku { font-family: var(--uk-font-mono); font-size: 12px; letter-spacing: .01em; color: var(--uk-color-text-subtle); }
 & .pt-stock { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 & .pt-stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--uk-color-text-subtle); }
 & .pt-stock--in::before { background: var(--uk-color-success); }

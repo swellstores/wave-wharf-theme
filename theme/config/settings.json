@@ -51,7 +51,8 @@
     "--uk-text-sm": 14,
     "--uk-heading-tracking": -0.01,
     "--uk-button-height": 42,
-    "--uk-button-padding": 18
+    "--uk-button-padding": 18,
+    "--uk-font-mono": "'IBM Plex Mono', 'IBM Plex Mono Fallback', 'Courier New', monospace"
   },
   "fonts": [
     {
