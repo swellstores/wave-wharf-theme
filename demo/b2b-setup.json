@@ -8,7 +8,7 @@
     "3. Products: import content.json, then set each product's and variant's SKU from content.json (product `sku`, `variant_skus`; proposed format fields) and the group prices below as native price rules (products.prices[] / variant prices[] with account_group), or install the app first and use its Group prices (one price list per group, discount_percent as below), which writes the same native rows.",
     "4. Install the Wholesale Desk app (wholesale_desk 2.0 or later, github.com/swellstores/wholesale-desk-app; needs Eric's OK) and save the app settings below.",
     "5. Create the accounts below (no passwords in this file) and the app records (one application, one quote, one order on terms) so the account page and admin have something to show.",
-    "6. Create the storefront from the Wharf theme app; the quick-order content page comes from content.json with its template, and applications use Wholesale Desk's own page /wholesale/apply. In Wave, set the storefront's Store access to prices for approved customers only, groups trade and distributor, application page /wholesale/apply."
+    "6. Create the storefront from the Wharf theme app; quick order and applications use Wholesale Desk's own pages, /wholesale/quick-order and /wholesale/apply. In Wave, set the storefront's Store access to prices for approved customers only, groups trade and distributor, application page /wholesale/apply."
   ],
   "customer_groups": [
     {
@@ -599,5 +599,5 @@
       }
     ]
   },
-  "menus_note": "content.json's main menu already ends with 'Quick order' (page quick-order), and the footer has Quick order, Apply for an account (/wholesale/apply), Your quotes (/wholesale/quotes) and Open invoices (/wholesale/invoices)."
+  "menus_note": "content.json's main menu already ends with 'Quick order' (/wholesale/quick-order), and the footer has Quick order, Apply for an account (/wholesale/apply), Your quotes (/wholesale/quotes) and Open invoices (/wholesale/invoices)."
 }

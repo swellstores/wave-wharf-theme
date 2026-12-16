@@ -18,7 +18,9 @@
         {
           "id": "product_title",
           "type": "product_title",
-          "props": {}
+          "props": {
+            "sku": "show"
+          }
         },
         {
           "id": "product_stock",

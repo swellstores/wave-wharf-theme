@@ -5,7 +5,11 @@
     {
       "id": "announcement",
       "type": "announcement",
-      "props": {}
+      "props": {
+        "text": "Wholesale prices for trade accounts",
+        "link_label": "Apply for an account",
+        "link_href": "/wholesale/apply"
+      }
     },
     {
       "id": "header",
