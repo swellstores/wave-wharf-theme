@@ -7,6 +7,15 @@
       "props": {
         "auth": "current"
       }
+    },
+    {
+      "id": "wholesale-info",
+      "type": "app_block",
+      "props": {
+        "app": "wholesale_desk",
+        "block": "wholesale_info",
+        "settings": {}
+      }
     }
   ]
 }

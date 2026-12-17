@@ -25,7 +25,7 @@
       {
         "id": "wholesale_desk",
         "required": true,
-        "min_version": "2.0.2",
+        "min_version": "2.0.3",
         "why": "Applications, quick order by SKU, the bulk order grid, saved lists, quotes, PO numbers and payment terms"
       }
     ]
