@@ -9,6 +9,15 @@
       },
       "blocks": [
         {
+          "id": "buyer_summary",
+          "type": "app_block",
+          "props": {
+            "app": "wholesale_desk",
+            "block": "buyer_summary",
+            "settings": {}
+          }
+        },
+        {
           "id": "quick_order",
           "type": "app_block",
           "props": {
