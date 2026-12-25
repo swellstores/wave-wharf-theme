@@ -53,12 +53,12 @@ export default function ProductSpecs({ t, product, specs, notes }: Props) {
               {item.description.length ? <><h2 className="ps-h">{t('order.description')}</h2><RichText value={item.description} /></> : null}
               {extra.length ? (
                 <div className={item.description.length ? 'ps-notes' : undefined}>
-                  {extra.map((n, i) => (
+                  {extra.map((n, i) => (n.title && n.body ? (
                     <details key={i} className="uk-disclosure">
                       <summary>{n.title}<Icon name="chevron" size={18} /></summary>
                       <p>{n.body}</p>
                     </details>
-                  ))}
+                  ) : <p key={i}>{n.title || n.body}</p>))}
                 </div>
               ) : null}
             </div>

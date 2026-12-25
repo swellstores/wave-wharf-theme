@@ -29,11 +29,12 @@ export const schema = {
 export const styles = `
 & .bs { padding: 4px 0; border-top: 1px solid var(--uk-color-line); background: var(--uk-color-muted-bg); }
 & .bs-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
-& .bs-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 2px 12px; align-items: center; align-content: center; padding: 20px 16px; }
+& .bs-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 2px 12px; align-items: center; align-content: center; padding: 20px 16px; overflow-wrap: anywhere; }
 & .bs-item + .bs-item { border-inline-start: 1px solid var(--uk-color-line); }
 & .bs-icon { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--uk-color-surface); color: var(--uk-color-accent-strong); border: 1px solid var(--uk-color-line); }
 & .bs-item strong { font-size: var(--uk-text-sm); color: var(--uk-color-heading); }
 & .bs-item span, & .bs-item a { font-size: 13px; color: var(--uk-color-text-muted); }
+& .bs-item strong a { font-size: inherit; color: inherit; }
 & .bs-item a { text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 708px) and (max-width: 927px) {
   & .bs-list:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -66,7 +67,7 @@ export default function BenefitStrip({ t, site, items, phone }: Props) {
             return (
               <li className="bs-item" key={i}>
                 <span className="bs-icon" aria-hidden="true"><Icon name={icon} size={18} /></span>
-                {x.title ? <strong>{x.title}</strong> : null}
+                {x.title ? <strong>{link.href && !x.text ? <a href={link.href}>{x.title}</a> : x.title}</strong> : null}
                 {x.text ? (link.href ? <a href={link.href}>{x.text}</a> : <span>{x.text}</span>) : null}
               </li>
             );
