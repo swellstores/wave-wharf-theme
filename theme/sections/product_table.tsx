@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-import { Breadcrumbs, Container, FilterForm, Heading, Icon, Image, Pagination, Price, quickAddable, safeUrl, SearchBox, SortSelect } from 'ui-kit';
+import { ActiveFilters, Breadcrumbs, Container, FilterForm, Heading, Icon, Image, Pagination, Price, quickAddable, safeUrl, SearchBox, SortSelect } from 'ui-kit';
 import type { CollectionData, ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 
 // A list of the store's products as an order table, the way buyers who know what they want read a catalog: each row
@@ -17,8 +17,8 @@ import type { CollectionData, ProductData, ProductList, SiteInfo, Translate } fr
 //   header when it stays in view (ui-kit's --uk-header-sticky).
 //   Prices hidden (Store access, site.prices_hidden): no price, no Add; "Sign in for prices" instead.
 //   The page's own list (a category's, all products' or a search's) also gets its heading (trail, name, first
-//   paragraph), its subcategories and filters beside the table (under it on a phone, after a Filter link), the sort,
-//   the count and page links; the search page gets the search box. Any other list is a plain table with a heading.
+//   paragraph), its subcategories and filters beside the table where the section has 892 px (else folded into one row above
+//   it, with the chosen filters' removal links under that), the sort, the count and page links; the search page gets the search box. Any other list is a plain table with a heading.
 export const schema = {
   label: 'Product order table',
   icon: 'list',
@@ -44,16 +44,16 @@ export const styles = `
 & .pt { padding: var(--uk-space-6) 0; }
 & .pt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
 & .pt-lead { max-width: 72ch; margin: 6px 0 0; font-size: var(--uk-text-sm); line-height: 1.55; color: var(--uk-color-text-muted); }
-& .pt-layout { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; }
-& .pt-main { flex: 999 1 640px; min-width: 0; }
-& .pt-side { flex: 1 1 220px; max-width: 260px; display: grid; gap: 24px; position: sticky; top: calc(var(--uk-header-sticky, 0px) + 16px); max-height: calc(100vh - var(--uk-header-sticky, 0px) - 36px); overflow-y: auto; }
-& .pt-side h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--uk-color-text-muted); }
+& .pt-room { container-type: inline-size; }
+& .pt-side { display: none; }
+& .pt-fold { margin: 0 0 16px; }
+& .pt-fold nav { margin-bottom: 24px; }
+& .pt-side h2, & .pt-fold h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--uk-color-text-muted); }
 & .pt-cats { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--uk-text-sm); }
 & .pt-cats a { color: var(--uk-color-ink); text-decoration: none; }
 & .pt-cats a:hover { color: var(--uk-color-accent-text, var(--uk-color-accent)); text-decoration: underline; text-underline-offset: 3px; }
 & .pt-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
 & .pt-count { margin: 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
-& .pt-filter-jump { display: none; }
 & .uk-input { min-height: 40px; padding-top: 8px; padding-bottom: 8px; }
 & .pt-side .uk-option > legend, & .pt-side .uk-filters-form > fieldset > legend { margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--uk-color-text-muted); }
 & .pt-side .uk-filters-form { gap: 20px; }
@@ -90,9 +90,10 @@ export const styles = `
 @media (prefers-reduced-motion: no-preference) {
   & .pt-table tbody tr { transition: background-color .12s ease; }
 }
-@media (max-width: 900px) {
-  & .pt-side { position: static; max-width: none; max-height: none; flex-basis: 100%; }
-  & .pt-filter-jump { display: inline-flex; }
+@container (min-width: 892px) {
+  & .pt-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+  & .pt-side { display: grid; gap: 24px; position: sticky; top: calc(var(--uk-header-sticky, 0px) + 16px); max-height: calc(100vh - var(--uk-header-sticky, 0px) - 36px); overflow-y: auto; }
+  & .pt-fold { display: none; }
 }
 & .pt-stock-inline, & .pt-price-inline { display: none; }
 @container (max-width: 780px) {
@@ -172,7 +173,7 @@ export default function ProductTable(p: Props) {
   const title = p.heading || (category ? category.name : search ? (list?.query && items.length ? t('search.results', { count: list.total ?? items.length, query: list.query }) : t('search.search')) : '');
   const lead = category && own ? (category.description ?? []).find((b) => b && b.kind === 'p' && b.text)?.text ?? '' : '';
   const signIn = `/account/login?return=${encodeURIComponent(site?.page.path ?? '/')}`;
-  const to = { link: safeUrl(p.link_href), filters: `#${anchor}-filters`, signIn };
+  const to = { link: safeUrl(p.link_href), signIn };
   if (!list && !search) return null;
   // another list with nothing in it (no up-sells, no related products): no section at all
   if (!own && !search && !items.length) return null;
@@ -265,15 +266,34 @@ export default function ProductTable(p: Props) {
     <p className="pt-empty">{(list?.active_filters?.length ?? 0) > 0 ? t('table.no_match') : p.empty_text || (search ? (list?.query ? t('search.empty') : '') : t('table.empty'))}</p>
   );
 
+  const chosen = filtersOn ? list?.active_filters?.length ?? 0 : 0;
+  const cats = kids.length ? (
+    <nav aria-label={t('collection.subcategories')}>
+      <h2>{t('collection.subcategories')}</h2>
+      <ul className="pt-cats">{kids.map((c) => <li key={c.slug}><a href={c.url}>{c.name}</a></li>)}</ul>
+    </nav>
+  ) : null;
+
   const body = (
     <>
       {own && p.show_sort !== 'hide' && (items.length || !search) ? (
         <div className="pt-bar">
           <p className="pt-count" role="status">{t('collection.count', { count: list!.total })}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 12 }}>
-            {side ? <a className="uk-button uk-button--secondary pt-filter-jump" href={to.filters}><Icon name="sliders" size={18} />{t('filter.button')}</a> : null}
             <SortSelect list={list} labels={sortLabels} anchor={anchor} />
           </div>
+        </div>
+      ) : null}
+      {side ? (
+        <div className="pt-fold">
+          <details className="uk-disclosure">
+            <summary>{chosen ? `${t('filter.button')} (${chosen})` : t('filter.button')}<Icon name="chevron" size={18} /></summary>
+            <div>
+              {cats}
+              {filtersOn ? <FilterForm list={list} labels={filterLabels} anchor={anchor} active={false} /> : null}
+            </div>
+          </details>
+          {filtersOn ? <ActiveFilters list={list} labels={{ remove: filterLabels.remove }} anchor={anchor} /> : null}
         </div>
       ) : null}
       {all && items.some((x) => quickAddable(x) && x.available) ? (
@@ -310,17 +330,14 @@ export default function ProductTable(p: Props) {
         ) : null}
         {search && !p.heading ? <div style={{ maxWidth: 720, marginBottom: 20 }}><SearchBox query={list?.query} labels={{ field: t('search.field'), button: t('search.search') }} /></div> : null}
         {side ? (
-          <div className="pt-layout">
-            <div className="pt-main">{body}</div>
-            <aside className="pt-side" id={`${anchor}-filters`} aria-label={t('filter.button')}>
-              {kids.length ? (
-                <nav aria-label={t('collection.subcategories')}>
-                  <h2>{t('collection.subcategories')}</h2>
-                  <ul className="pt-cats">{kids.map((c) => <li key={c.slug}><a href={c.url}>{c.name}</a></li>)}</ul>
-                </nav>
-              ) : null}
-              {filtersOn ? <FilterForm list={list} labels={filterLabels} anchor={anchor} /> : null}
-            </aside>
+          <div className="pt-room">
+            <div className="pt-layout">
+              <aside className="pt-side" aria-label={t('filter.button')}>
+                {cats}
+                {filtersOn ? <FilterForm list={list} labels={filterLabels} anchor={anchor} /> : null}
+              </aside>
+              <div style={{ minWidth: 0 }}>{body}</div>
+            </div>
           </div>
         ) : body}
       </Container>

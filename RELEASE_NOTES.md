@@ -2,6 +2,7 @@ The header shows more of your links, the search page is tidier, and orders link 
 
 - **Search.** The search page shows one search box, and sorting only once there are results.
 - **Benefits.** Four benefits stand two by two on a tablet, and a longer text no longer spreads the others.
+- **Filters.** On a phone or tablet, the filters and subcategories fold into one row above the products.
 - **Product table.** The table fits beside the filters, in a page's sidebar and on narrow phones: it goes by its own width.
 - **Header links.** The header shows your menu's links whenever they fit; the search box gives way to its button.
 - **Blog.** A post without an image gets a tile in its place, so the dates and titles of a row line up.
