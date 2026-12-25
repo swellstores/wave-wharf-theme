@@ -37,7 +37,7 @@ Wharf changes the store's look and how buyers order. Its own sections:
 - `spec_sheet`: the product description and its attributes as a specifications table
 - `benefit_strip`: up to four trade promises with icons, above the footer
 
-Its own templates are home, product, collection, search, cart, account and not found. The header group is the core announcement bar ("Wholesale prices for trade accounts" with an Apply link, yours to change) and the core header; the footer group holds the trade promises and the core footer. The product page shows the SKU under the name, an option of the core Title block. Its theme settings (`theme/config/settings_content.json`) cover adding from tables per row or for the whole table; price breaks, the pack size attribute and photos in tables; what happens after adding to the cart; a sticky header; Powered by Swell. Its colors, fonts and style choices are in `theme/config/settings.json`.
+Its own templates are home, product, collection, search, cart, account, password and not found. The header group is the core announcement bar ("Wholesale prices for trade accounts" with an Apply link, yours to change) and the core header; the footer group holds the trade promises and the core footer. The product page shows the SKU under the name, an option of the core Title block. Its theme settings (`theme/config/settings_content.json`) cover adding from tables per row or for the whole table; price breaks, the pack size attribute and photos in tables; what happens after adding to the cart; a sticky header; Powered by Swell. Its colors, fonts and style choices are in `theme/config/settings.json`.
 
 Wharf sends no JavaScript of its own: every Add, filter and form is a plain form, and on phones tables fold into readable rows.
 

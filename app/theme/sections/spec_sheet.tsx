@@ -26,8 +26,8 @@ export const styles = `
 & .ps-h { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--uk-color-text-muted); }
 & .ps-desc { font-size: var(--uk-text-md); line-height: 1.65; color: var(--uk-color-ink); }
 & .ps-table { width: 100%; border-collapse: collapse; font-size: var(--uk-text-sm); }
-& .ps-table th, & .ps-table td { padding: 9px 0; border-bottom: 1px solid var(--uk-color-line); text-align: left; vertical-align: top; }
-& .ps-table th { width: 42%; padding-right: 16px; font-weight: 500; color: var(--uk-color-text-muted); }
+& .ps-table th, & .ps-table td { padding: 9px 0; border-bottom: 1px solid var(--uk-color-line); text-align: start; vertical-align: top; }
+& .ps-table th { width: 42%; padding-inline-end: 16px; font-weight: 500; color: var(--uk-color-text-muted); }
 & .ps-table td { font-weight: 600; color: var(--uk-color-heading); }
 & .ps-notes { margin-top: 24px; border-top: 1px solid var(--uk-color-line); }
 @media (max-width: 900px) {

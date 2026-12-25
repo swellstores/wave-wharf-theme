@@ -19,9 +19,9 @@ export const styles = `
 & .pb-h { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--uk-color-text-muted); }
 & .pb-note { margin: 0; max-width: 52ch; font-size: var(--uk-text-sm); line-height: 1.6; color: var(--uk-color-text-muted); }
 & .pb-table { width: 100%; border-collapse: collapse; font-size: var(--uk-text-sm); font-variant-numeric: tabular-nums; }
-& .pb-table th, & .pb-table td { padding: 8px 10px; border-bottom: 1px solid var(--uk-color-line); text-align: right; }
-& .pb-table th:first-child, & .pb-table td:first-child { padding-left: 0; text-align: left; }
-& .pb-table th:last-child, & .pb-table td:last-child { padding-right: 0; }
+& .pb-table th, & .pb-table td { padding: 8px 10px; border-bottom: 1px solid var(--uk-color-line); text-align: end; }
+& .pb-table th:first-child, & .pb-table td:first-child { padding-inline-start: 0; text-align: start; }
+& .pb-table th:last-child, & .pb-table td:last-child { padding-inline-end: 0; }
 & .pb-table thead th { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--uk-color-text-muted); border-bottom-width: 2px; border-bottom-color: var(--uk-color-line-strong); }
 & .pb-save { color: var(--uk-color-success); font-weight: 600; }
 @media (max-width: 900px) {

@@ -29,14 +29,19 @@ export const schema = {
 export const styles = `
 & .bs { padding: 4px 0; border-top: 1px solid var(--uk-color-line); background: var(--uk-color-muted-bg); }
 & .bs-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
-& .bs-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 20px 16px; }
-& .bs-item + .bs-item { border-left: 1px solid var(--uk-color-line); }
+& .bs-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 2px 12px; align-items: center; align-content: center; padding: 20px 16px; }
+& .bs-item + .bs-item { border-inline-start: 1px solid var(--uk-color-line); }
 & .bs-icon { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--uk-color-surface); color: var(--uk-color-accent-strong); border: 1px solid var(--uk-color-line); }
 & .bs-item strong { font-size: var(--uk-text-sm); color: var(--uk-color-heading); }
 & .bs-item span, & .bs-item a { font-size: 13px; color: var(--uk-color-text-muted); }
 & .bs-item a { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 900px) {
-  & .bs-item + .bs-item { border-left: 0; border-top: 1px solid var(--uk-color-line); }
+@media (min-width: 708px) and (max-width: 927px) {
+  & .bs-list:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  & .bs-list:has(> :nth-child(4):last-child) > :nth-child(3) { border-inline-start: 0; }
+}
+@media (max-width: 707px) {
+  & .bs-list { grid-template-columns: minmax(0, 1fr); }
+  & .bs-item + .bs-item { border-inline-start: 0; border-top: 1px solid var(--uk-color-line); }
   & .bs-item { padding: 14px 0; }
 }
 `;
@@ -70,7 +75,7 @@ export default function BenefitStrip({ t, site, items, phone }: Props) {
             <li className="bs-item">
               <span className="bs-icon" aria-hidden="true"><Icon name="phone" size={18} /></span>
               <strong>{t('strip.call')}</strong>
-              <a href={to.tel}>{number}</a>
+              <a href={to.tel}><bdi>{number}</bdi></a>
             </li>
           ) : null}
         </ul>

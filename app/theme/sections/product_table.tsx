@@ -39,6 +39,7 @@ export const schema = {
   ],
 } as const;
 
+// The table goes by its own width (.pt-wrap): beside the filters, or in a sidebar, it is narrower than the window.
 export const styles = `
 & .pt { padding: var(--uk-space-6) 0; }
 & .pt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
@@ -57,15 +58,16 @@ export const styles = `
 & .pt-side .uk-option > legend, & .pt-side .uk-filters-form > fieldset > legend { margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--uk-color-text-muted); }
 & .pt-side .uk-filters-form { gap: 20px; }
 & .pt-bar .uk-button { min-height: 40px; }
+& .pt-wrap { container-type: inline-size; }
 & .pt-table { width: 100%; border-collapse: collapse; font-size: var(--uk-text-sm); font-variant-numeric: tabular-nums; }
-& .pt-table th { padding: 10px 12px; border-bottom: 2px solid var(--uk-color-line-strong); text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--uk-color-text-muted); white-space: nowrap; }
+& .pt-table th { padding: 10px 12px; border-bottom: 2px solid var(--uk-color-line-strong); text-align: start; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--uk-color-text-muted); white-space: nowrap; }
 & .pt-table td { padding: 10px 12px; border-bottom: 1px solid var(--uk-color-line); vertical-align: middle; }
 & .pt-table tbody tr:hover { background: var(--uk-color-muted-bg); }
-& .pt-table .pt-num { text-align: right; }
+& .pt-table .pt-num { text-align: end; }
 & .pt-img { width: 64px; }
 & .pt-img .uk-media { width: 52px; height: 52px; border-radius: var(--uk-radius-sm); background: var(--uk-color-tile); display: grid; place-items: center; color: var(--uk-color-text-subtle); overflow: hidden; }
 & .pt-img img { width: 100%; height: 100%; object-fit: cover; }
-& .pt-name { display: block; font-weight: 600; line-height: 1.35; color: var(--uk-color-ink); text-decoration: none; }
+& .pt-name { display: block; overflow-wrap: anywhere; font-weight: 600; line-height: 1.35; color: var(--uk-color-ink); text-decoration: none; }
 & .pt-name:hover { color: var(--uk-color-accent-text, var(--uk-color-accent)); text-decoration: underline; text-underline-offset: 3px; }
 & .pt-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: 12.5px; color: var(--uk-color-text-muted); }
 & .pt-sku { font-family: var(--uk-font-mono); font-size: 12px; letter-spacing: .01em; color: var(--uk-color-text-subtle); }
@@ -76,9 +78,10 @@ export const styles = `
 & .pt-stock--wait::before { background: var(--uk-color-highlight); }
 & .pt-price { font-weight: 600; color: var(--uk-color-heading); white-space: nowrap; }
 & .pt-price .uk-price { justify-content: flex-end; }
+& .pt-price-inline .uk-price { justify-content: flex-start; }
 & .pt-tier { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--uk-color-success); white-space: nowrap; }
 & .pt-order { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-& .pt-qty { width: 76px; min-height: 38px; padding: 6px 8px; text-align: right; }
+& .pt-qty { width: 76px; min-height: 38px; padding: 6px 8px; text-align: end; }
 & .pt-add { min-height: 38px; padding: 0 14px; }
 & .pt-signin { font-weight: 600; color: var(--uk-color-accent-text, var(--uk-color-accent)); white-space: nowrap; }
 & .pt-empty { padding: 32px 0; color: var(--uk-color-text-muted); }
@@ -90,13 +93,13 @@ export const styles = `
 @media (max-width: 900px) {
   & .pt-side { position: static; max-width: none; max-height: none; flex-basis: 100%; }
   & .pt-filter-jump { display: inline-flex; }
+}
+& .pt-stock-inline, & .pt-price-inline { display: none; }
+@container (max-width: 780px) {
   & .pt-col-stock, & .pt-col-pack { display: none; }
   & .pt-stock-inline { display: inline-flex; }
 }
-@media (min-width: 901px) {
-  & .pt-stock-inline { display: none; }
-}
-@media (max-width: 600px) {
+@container (max-width: 560px) {
   & .pt-table th, & .pt-table td { padding: 10px 6px; }
   & .pt-img { width: 50px; }
   & .pt-img .uk-media { width: 42px; height: 42px; }
@@ -106,8 +109,9 @@ export const styles = `
   & .pt-col-price { display: none; }
   & .pt-price-inline { display: block; margin-top: 4px; }
 }
-@media (min-width: 601px) {
-  & .pt-price-inline { display: none; }
+@container (max-width: 330px) {
+  & .pt-img, & .pt-photo { display: none; }
+  & .pt-add { white-space: normal; padding: 6px 10px; line-height: 1.25; text-align: center; }
 }
 `;
 
@@ -228,7 +232,7 @@ export default function ProductTable(p: Props) {
         <td>
           <a className="pt-name" href={x.url}>{x.name}</a>
           <span className="pt-meta">
-            {sku ? <span className="pt-sku"><span className="uk-visually-hidden">{`${t('table.sku')} `}</span>{sku}</span> : null}
+            {sku ? <span className="pt-sku"><span className="uk-visually-hidden">{`${t('table.sku')} `}</span><bdi>{sku}</bdi></span> : null}
             {pack ? <span className="pt-pack-inline">{pack}</span> : null}
             {showStock ? <StockLine p={x} t={t} className="pt-stock-inline" /> : null}
           </span>
@@ -243,11 +247,11 @@ export default function ProductTable(p: Props) {
   };
 
   const table = items.length ? (
-    <table className="pt-table">
+    <div className="pt-wrap"><table className="pt-table">
       <caption className="uk-visually-hidden">{title || t('table.caption')}</caption>
       <thead>
         <tr>
-          {showImage ? <th scope="col"><span className="uk-visually-hidden">{t('table.photo')}</span></th> : null}
+          {showImage ? <th scope="col" className="pt-photo"><span className="uk-visually-hidden">{t('table.photo')}</span></th> : null}
           <th scope="col">{t('table.product')}</th>
           {showPack ? <th scope="col" className="pt-col-pack">{t('table.pack')}</th> : null}
           {showStock ? <th scope="col" className="pt-col-stock">{t('table.stock')}</th> : null}
@@ -256,14 +260,14 @@ export default function ProductTable(p: Props) {
         </tr>
       </thead>
       <tbody>{items.map(row)}</tbody>
-    </table>
+    </table></div>
   ) : (
-    <p className="pt-empty">{(list?.active_filters?.length ?? 0) > 0 ? t('table.no_match') : p.empty_text || (search && list?.query ? t('search.empty') : t('table.empty'))}</p>
+    <p className="pt-empty">{(list?.active_filters?.length ?? 0) > 0 ? t('table.no_match') : p.empty_text || (search ? (list?.query ? t('search.empty') : '') : t('table.empty'))}</p>
   );
 
   const body = (
     <>
-      {own && p.show_sort !== 'hide' ? (
+      {own && p.show_sort !== 'hide' && (items.length || !search) ? (
         <div className="pt-bar">
           <p className="pt-count" role="status">{t('collection.count', { count: list!.total })}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 12 }}>
@@ -304,7 +308,7 @@ export default function ProductTable(p: Props) {
             {p.link_label && to.link ? <a className="uk-link" href={to.link}>{p.link_label}</a> : null}
           </div>
         ) : null}
-        {search ? <div style={{ maxWidth: 720, marginBottom: 20 }}><SearchBox query={list?.query} labels={{ field: t('search.field'), button: t('search.search') }} /></div> : null}
+        {search && !p.heading ? <div style={{ maxWidth: 720, marginBottom: 20 }}><SearchBox query={list?.query} labels={{ field: t('search.field'), button: t('search.search') }} /></div> : null}
         {side ? (
           <div className="pt-layout">
             <div className="pt-main">{body}</div>
