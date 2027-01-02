@@ -49,11 +49,13 @@ export const styles = `
 
 type Item = { icon?: string; title?: string; text?: string; link_href?: string };
 type Props = { t: Translate; site?: SiteInfo; items?: Item[]; phone?: string };
+// The shipped promises, which are about ordering: on a site with nothing to sell yet (site.shop false) they aren't shown.
+const STOCK = ['Quick order and reorders in seconds', 'Price breaks applied in the cart', 'Ask for volume pricing from your cart'];
 const ICONS = ['truck', 'clock', 'shield', 'box', 'return', 'chat', 'check'] as const;
 type IconName = (typeof ICONS)[number];
 
 export default function BenefitStrip({ t, site, items, phone }: Props) {
-  const list = (Array.isArray(items) ? items : []).filter((x) => x && (x.title || x.text));
+  const list = (Array.isArray(items) ? items : []).filter((x) => x && (x.title || x.text) && !(site?.shop === false && STOCK.includes((x.text ?? '').trim())));
   const number = phone !== 'hide' ? site?.store.support_phone ?? null : null;
   const to = { tel: telHref(number) };
   if (!list.length && !(number && to.tel)) return null;
